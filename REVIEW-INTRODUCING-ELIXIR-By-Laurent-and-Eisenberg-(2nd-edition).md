@@ -34,29 +34,36 @@ while
 
 * By using 'v(n)' where n stands for the line number, we can reference the results computed in the previous line numbers(given by n). Being a bit adventurous and trying out negative numbers like -1,-2, we can obtain the previous, and the previous to previous result respectively. This can come handy when trying out things on a small scale.
 
-CHAPTER 2
+* Since this might not be always feasible, the concept of variables is introduced.
 
----------
+## CHAPTER 2
 
-This chapter talks about functions, which are reusable bits of logic in the code. One way in Elixir is to make use of &quot;anonymous functions&quot; where a function is bound to a variable in the shell.(This is a different concept as compared to standard programming languages wherein there is a clear distinction between a function and a variable).
+Functions are introduced, which are reusable bits of logic in the code.
 
-For accessing such functions, the format variableName.(arguments) should be used(note the dot used after the variable name,in contrast to the usage of functions defined in modules ).It should be noted that the variable name is NOT a function name and hence the anonymity,due to which these are convinient while &#39;chaining&#39; method calls(DOUBT?same as passing one function as argument to another function).
+One way in Elixir is to make use of "anonymous functions" where a function is bound to a variable in the shell, with the help of “fn” as shown- (note- the :math is an atom representing the math library, atoms are discussed later.)
 
-However, we know that as soon as we quit the shell variables and hence functions binded to them vanish which leads us to defining functions in modules wherein the NAMED functions(no more anonymous) can be accessed from anywhere,anytime.
+`fall_velocity = fun (distance) -> :math.sqrt(2 * 9.8 * distance) end`
 
-def and defp keywords help us determine the scope of the function(defp makes a function in a module private, not accessible by other modules).
+For using such functions, the format variableName.(arguments) should be used(note the dot used after the variable name, in contrast to the usage of functions defined in modules, which is shown later ).
 
-A nice syntax feature of Elixir is that it allows us to drop the parentheses when calling a function defined within modules, thus reducing crowding and typing efforts if that appeals to us.
+`fall_velocity.(20)`  gives 19.79898987
 
-This chapter also introduces BEAM (Bogdans Erlang ABstract Machine) which is an equivalent virtual machine which interprets BEAM code produced after compilation.It can be thought of as an &#39;equivalent&#39; for JVM .
+It should be noted that the variable name is NOT a function name and hence the anonymity, due to which these are convenient while 'chaining' method calls, as shown below.(not same as passing one function as argument to another function-higher order functions, will be discussed later).
 
-The above two styles of using functions can ALSO be combined to assign a module defined function to a variable by using the &amp; (capture) operator.(Best of both worlds,rightly said).
+`mps_to_kph = fn(mps) -> 3.6 * mps end `
 
-Focussing more on the semantics, grouping certain kind of functions in different modules and importing them in other modules is also explained.
+and then doing 
 
-This chapter ends with a very important aspect of any programming language, i.e. DOCUMENTATION (which is the most essential element when using ELixir as part of a project)
+`mps_to_kph.(fall_velocity.(2000))`
 
-THough more is given about this in the end of the book,this much information seems appropriate in the beggining wherein one is yet to learn the language,let alone its nitty gritties.
+However, we know that as soon as we quit the shell variables and hence functions bound to them vanish which leads us to defining functions in modules wherein the NAMED functions(no more anonymous) can be accessed from anywhere, anytime.
+
+`defmodule Drop do 
+ def fall_velocity(distance) do    :math.sqrt(2 * 9.8 * distance)  end
+  def mps_to_mph(mps) do   2.23693629 * mps  end
+  def mps_to_kph(mps) do   3.6 * mps  end end `
+      
+
 
 ------------------------------
 
