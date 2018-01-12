@@ -2,7 +2,7 @@
 
 ## INTRODUCTION 
 
-From “fun with functions” to playing with processes”,this book is a very basic and good start for someone starting out with functional programming, in Elixir. It teaches the syntax in a story-like manner, also making the user from time to time realist the concepts like data immutability, recursion (which are some of the fundamental concepts in functional programming) in a very natural and obvious manner.
+From “fun with functions” to playing with processes”,this book is a very basic and good start for someone starting out with functional programming, in Elixir. It teaches the syntax in a story-like manner, also making the user from time to time realise the concepts like data immutability, recursion (which are some of the fundamental concepts in functional programming) in a very natural and obvious manner.
 
 Interesting ways of reading out certain operators and expressions have been mentioned which really ease the process of understanding the work done by them. They have been directly quoted from the book.
 
@@ -13,7 +13,7 @@ It is worth nothing that time and again, through subtle sentences, the reader is
 The book also recommends using Mix, a build tool that comes with Elixir and helps in creation, compilation and testing of the code written.
 
 
-## CHAPTER 1
+## CHAPTER 1-_GETTING COMFORTABLE_
 This chapter talks about setting up Erlang and Elixir on the user machine. Basic commands have been explained, as shown-
 
 * Moving through files and directories
@@ -36,7 +36,7 @@ while
 
 * Since this might not be always feasible, the concept of variables is introduced.
 
-## CHAPTER 2
+## CHAPTER 2-_FUNCTIONS AND MODULES_
 
 Functions are introduced, which are reusable bits of logic in the code.
 
@@ -82,7 +82,7 @@ This chapter also introduces BEAM (Bogdans Erlang ABstract Machine) which is an 
 
 ------------------------------
 
-## CHAPTER 3
+## CHAPTER 3-_ATOMS,TUPLES AND PATTERN MATCHING_
 
 This chapter talks about atoms,which are just another data type, and how useful they are in pattern matching.Elixir provides pattern matching on atoms as well as function names,wherein each version is called a &quot;different function clause&quot;, &quot;different processing paths for the same function&quot;.(worth quoting).We see that atoms enhance readability specially when combined with logical operators.
 
@@ -94,7 +94,7 @@ Then comes adding structure with tuples,a collection of everything (sort of an '
 
 Tuples can be used to ahiceve ABSTRACTION in a very nice way wherein the tuple version of the function will be public which calls the private function having the arguments in separate format . This way, the user gets access to only the interface and NOT the implementation.Captured by the beautiful line- &quot;Make one version public,keep another version with different arity private&quot;.
 
-## CHAPTER 4
+## CHAPTER 4-_LOGIC AND RECURSION_
 
 We come across more natural way of carrying out pattern matching and comparisons within the function body by talking about two constructs-cond and case.
 
@@ -106,7 +106,7 @@ More readbale statements offered by elxiir, like &quot;if,&quot; and &quot;unles
 
 Basic yet elegant examples of recursion are introduced.
 
-## CHAPTER 5 
+## CHAPTER 5-_COMMUNICATING WITH HUMANS_
 
 Sidenote- The reader should follow the sequence of chapters as 3 then 5 ,then 4 then 6. The current order breaks the flow, because 6 focuses back on recursion.
 
@@ -126,7 +126,7 @@ Receiving a few characters- use IO.gets. Good thing, we can also give a prompt m
 
 Rather use IO.getn to get a whole line input from user.
 
-## CHAPTER 6
+## CHAPTER 6-_LISTS_
 
 Introduces basic operations on lists,also suggests that if lots of data variation then use tuples,else lists.
 Some features -
@@ -147,7 +147,7 @@ A sort of a throw back to the fact that strings in single quotes are lists hence
 
 PASCALS TRIANGLE EXAMPLE(?)
 
-## CHAPTER 7 
+## CHAPTER 7-_NAME VALUE PAIRS_
 
 This chapter takes us through various ways of organizing data, enriching the structure further and further as we move from tuples to keyword lists and maps, to structures.
 
@@ -206,7 +206,7 @@ COPIED FROM THE SITE,could originally build more upon this.
 
 \*\*\*\*\*\*
 
-## CHAPTER 8- HIGHER ORDER FUNCTIONS AND LIST COMPREHENSIONS
+## CHAPTER 8-_HIGHER ORDER FUNCTIONS AND LIST COMPREHENSIONS_
 
 Higher order functions are functions that accept other functions as arguments.
 This chapter just explains the use of higher order functions to do various operations with lists like folding,splitting and so on.
@@ -233,7 +233,7 @@ value ← 1..3, do: value \* value .
 
 //ATTACH EVERYthing for the above.
 
-## CHAPTER 9- Playing with processes. THIS IS THE FUN TImE.
+## CHAPTER 9-_PLAYING WITH PROCESSES._
 
 It is from here that the we start to feel the real use of elixir. Processes are independent components built from functions that communicate with each other by sending and receiving messages
 
@@ -278,7 +278,7 @@ drop\_pid is the pid for a process implementing drop.
 when this drop\_pid is passed to convert/1,we send the current PId with other parameters to drop\_pid.
 
 
-## CHAPTER 10- Exceptions,Errors,Debugging
+## CHAPTER 10-_EXCEPTIONS,ERRORS AND DEBUGGING_
 
 The most common errors ever ecountered will be (in the order of their difficulty in debugging, from the easiest to most difficult)-
 
@@ -304,7 +304,7 @@ to trace function calls and arguments passed- worth showing factorial exmaple
 
 ----------------------
 
-## CHAPTER 11- Static analysis,Type specs,Testing
+## CHAPTER 11-_STATIC ANALYSIS,TYPESPECS AND TESTING_
 
 Static analysis, as the word &quot;static&quot; suggests is the process of debugging code without actually running the program. The use of a tool named (Dialyzer)(DIscepancy AnalYZer for ERlang programs) is discussed.
 
@@ -318,7 +318,7 @@ setup\_all which shud return ok and on\_exit .
 
 can embed tests in our documentation using doctest
 
-## CHAPTER 13-GETTING STARTED WITH OTP
+## CHAPTER 13-_GETTING STARTED WITH OTP_
 
 Process Oriented Programming is what we have been doing till now, thought we know that concurrency can give us problems like race conditions.
 
