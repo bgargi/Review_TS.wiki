@@ -61,45 +61,42 @@ However, we know that as soon as we quit the shell variables and hence functions
 `defmodule Drop do 
 
          def fall_velocity(distance) do   
- 
                  :math.sqrt(2 * 9.8 * distance) 
-
          end
 
          def mps_to_mph(mps) do  
-
                   2.23693629 * mps 
          end
 
          def mps_to_kph(mps) do 
-
-                  3.6 * mps   
-      
+                  3.6 * mps      
          end  
 
-end `
-      
+end`
+   
+def and defp keywords help us determine the scope of the function(defp makes a function in a module private, not accessible by other modules).
 
+A nice syntax feature of Elixir is that it allows us to drop the parentheses when calling a function defined within modules, thus reducing crowding and typing efforts if that appeals to us.
+
+This chapter also introduces BEAM (Bogdans Erlang ABstract Machine) which is an equivalent virtual machine which interprets BEAM code produced after compilation.It can be thought of as an 'equivalent' for JVM .
 
 ------------------------------
 
-CHAPTER 3
+## CHAPTER 3
 
-This chapter talks about atoms and how useful they are in pattern matching.Elixir provides pattern matching on atoms as well as function names--sort of function overloading(DOUBT?),wherein each version is called a &quot;different function clause&quot;, &quot;different processing paths for the same function&quot;.(worth quoting).It also explains how atoms enhance readability specially when combined with logical operators.
+This chapter talks about atoms,which are just another data type, and how useful they are in pattern matching.Elixir provides pattern matching on atoms as well as function names,wherein each version is called a &quot;different function clause&quot;, &quot;different processing paths for the same function&quot;.(worth quoting).We see that atoms enhance readability specially when combined with logical operators.
 
-Inspite of conditionals which can be used inside function bodies,guards are introduced ,significant for choosing among the function &quot;clauses&quot; about which we have talked above.
+Inspite of conditionals which can be used inside function bodies,guards are introduced which are to be included in the function header itself ,significant for choosing among the function &quot;clauses&quot; about which we have talked above.
 
 We can also make use of &quot;dont care variables by using underscore&quot;(?Can be thought of as anonymous variables),which are matched to anything ,hence achieving the &quot;dont care-ness&quot;.
 
-Then comes adding structure with tuples,a collection of everything (sort of an arraylist which can hold any type.).Tuples have the ability to &quot;enclose&quot; many types, hence can be used to pass on different arguments as a SINGLE entitiy, rather than a &quot;pile of arguments&quot;.
+Then comes adding structure with tuples,a collection of everything (sort of an 'arraylist' which can hold any type of data.).Tuples have the ability to &quot;enclose&quot; many types, hence can be used to pass on different arguments as a SINGLE entitiy, rather than a &quot;pile of arguments&quot;.
 
 Tuples can be used to ahiceve ABSTRACTION in a very nice way wherein the tuple version of the function will be public which calls the private function having the arguments in separate format . This way, the user gets access to only the interface and NOT the implementation.Captured by the beautiful line- &quot;Make one version public,keep another version with different arity private&quot;.
 
------------
+## CHAPTER 4
 
-CHAPTER 4
-
-This chapter talks about the more natural way of carrying out pattern matching and comparisons within the function body by talking about two constructs-cond and case.
+We come across more natural way of carrying out pattern matching and comparisons within the function body by talking about two constructs-cond and case.
 
 They perform the same thing, just that cond doesnt do pattern matching, it evaluates an expression and then comapres the value.A &quot;simpler cousin&quot; of cond is if else construct.
 
@@ -107,135 +104,95 @@ Sidenote-Need to mention the variable at the end so that it is returned.
 
 More readbale statements offered by elxiir, like &quot;if,&quot; and &quot;unless,:
 
-Also talks about adding print statements so as to &quot;trace the logic&quot; of the program. The most common and simplest way to debug, if not using rigged features and built in debugging tools.
-
 Basic yet elegant examples of recursion are introduced.
 
--------------
+## CHAPTER 5 
 
-CHAPTER 5 about strings
+Sidenote- The reader should follow the sequence of chapters as 3 then 5 ,then 4 then 6. The current order breaks the flow, because 6 focuses back on recursion.
 
-Placement shudve been 3 thn 5 then 4 then 6. Breaks the flow, because 6 focusses back on recursion
+Inspect allows wrapping for interpolating values to intuitively coming across as strings,say tuples.
 
-inspect alllows wrapping for interpolating values ot intuitively coming accross as strings,say typles
+The chapter also introduces == and === but doesn't really tell what the difference is, which is noticed when comparing integers and floats. (=== is more strict)
 
-introduces == and === but doesnt really tell what the difference is, which is noticed whenn comparing integers and flaots. (=== is more strict)
+**Important thing to note is that no functions available for changing strings since we are working with a model where contents of a variable aren't changed but only can be transformed(roots of functional programming)**
 
- Important thing to note is that no functions available for changing strings since we are working with a model where contents of a variable arent changed but only can be transformed(roots of functional programming)
+Multiline strings introduced, only difference being that they open and close with &quot;&quot;&quot;.
 
-multiline strings introduced, only differec beeing that they open and close with &quot;&quot;&quot;
-
-SIgils-not much clarity
+_//SIgils-not much clarity_
 
 Majorly introduces the user interaction part,sort of a correspondence of taking input directly from the user NOT through the shell.
 
-recevining a few characters- use IO.getn.Good thing, we can also give a prompt message in the gtn function. Default argument value is 1.
+Receiving a few characters- use IO.gets. Good thing, we can also give a prompt message in the function. Default argument value is 1.However,there is a buffer associated with it.
 
-However, buffer associated wih it
+Rather use IO.getn to get a whole line input from user.
 
-rather use iIO.getn to get a whole line input from user
+## CHAPTER 6
 
------------
+Introduces basic operations on lists,also suggests that if lots of data variation then use tuples,else lists.
+Some features -
+1. List flattening, and concatenation to avoid nesting of lists within lists (which is usually not our intention while working with 2 lists,hence the functions discussed).
 
-CHAPTER 6(lists)
+The head and tail structure of lists in elixir helps understand the &quot;counting down style&quot; of recursion very clearly, because a list is processed as having a head and a tail,.Process the head,extract the rest of the elements i.e. the tail and make a recursive call again so as to again get a head and a tail. This is repeated until we reach the last element. (and the tail becomes empty).
 
-basic operations on lists,also suggests that if lots of data variation then use tuples,else lists
+A sort of a throw back to the fact that strings in single quotes are lists hence you can pass them also to the function though get strange results.
 
-list flattening, and concatination to avoid nesting of lists within lists (which is usually not our intention while working with 2 lists,hence the functions discussed).
+//ATTACH  CODE
 
-INCLUDE ALL EXAMPLES OF FLATTENING AND CONCATINATION
+**RECURSION-again an element of functional languages**
 
-the head and tail structure of lists in elixir helps understand the &quot;counting down style&quot; of recursion very clearly, because a list is processed as having a head and a tail,.Process the head,extract the rest of the elements i.e. the tail and make a recursive call again so as to again get a head and a tail. This is repeated untill we reach the last element. (and the tail becomes empty).
+//this extraction of head and tail done through pattern matching -- ATTACH CODE
+//product example- &quot;catcher function&quot;-sort of a &quot;gateway&quot;- which calls the real working function ATTACH
 
-a sort of a throw back to the fact that strings in single quotes are lists hence you can pass this also to the fun
-
-ATTACH PRODUCT CODE
-
-RECURSION-again an element of functional languages
-
-this extraction of head and tail done through pattern matching -- ATTACH
-
-head tail approach works only for moving forward through a list, not really for reverse
-
-product example- &quot;catcher function&quot;-sort of a &quot;gateway&quot;- which calls the real working function ATTACH
-
-clearly brings out the importance of head tail in recursive traversing of the list!
-
-LINE-&quot;REALLY CANT CHANGE A LIST AND HENCE MODIFYING OR COVERTING MEANS MAKING A NEW LIST-FUNCTIONAL PROGAMMING glimpse&quot;
+**LINE-&quot;REALLY CANT CHANGE A LIST AND HENCE MODIFYING OR COVERTING MEANS MAKING A NEW LIST-FUNCTIONAL PROGAMMING glimpse&quot;**
 
 PASCALS TRIANGLE EXAMPLE(?)
 
--------------------------------------
+## CHAPTER 7 
 
-CHAPTER 7 (name value pairs)
+This chapter takes us through various ways of organizing data, enriching the structure further and further as we move from tuples to keyword lists and maps, to structures.
 
-this chapter takes us through various ways of organizing data, enriching the strcture further and furhter as we move from tuples to keyword lists and maps, to structures.
+Want name value pairs in the most basic sense?-KEYWORD LIST
 
-want name value pairs in the most basic sense?-KEYWORD LIST
+Want the keys to be unique?- HASH DICTIONARIES
 
-want the keys to be unqiue?- HASH DICTIONARIES
+Dont want to traverse a list and have a &quot;direct access&quot; organisation?-MAP
 
-dont want to traverse a list and have a &quot;direct access&quot; organisation?-MAP
+Want a map but keep track of key names and not use invalid keys? -STRUCTURE
 
-Map but keep track of key names and not use invalid keys? -STRUCTURE
-
-ENRICHING the strcture all the WAY DOWN (UP UP UP)
+Thus we enriched the structure all the way down.
 
 Tuples can contain a variety of types which can lead to maintainence issues, on the contrary yet a similar problem is that lists are also &quot;just a sequence of often similar parts&quot;.
 
-&#39;call outt things by name&#39; hence relates to the chapter name itself.
+KEYWORD LISTS-list containing key and value pairs,with the intention of "calling out things by name", where the key is usually an atom. Elixir recognizes this format known as the keyword list format .//- ATTACH
 
-KEYWORD LISTS-list containing key and value pairs, wher the key isusually an atom. Elixir recognizes this format known as the keyword list format - ATTACH
-
-THROWBACK- from the previous chapter we can also do this, by zipping two lists with one lists containing the atoms and the pther containing the corresponding values,then using Enum.zip-ATTACH
-
-can be thought of kind of a special case as maps(?)NO DONT
+//THROWBACK- from the previous chapter we can also do this, by zipping two lists with one lists containing the atoms and //the other containing the corresponding values,then using Enum.zip-ATTACH
 
 KEYWORD module provides various functions for accessing,deleteing and adding elements to such a list. ATTACH EXAMPLES.
 
-a sidenote mentions that &quot;all these functions create copies or new versions of the list, as in elixir BEIGN A FUNCTIONAL language, the original list remains untouched
+**A side note mentions that &quot;all these functions create copies or new versions of the list, as in elixir BEING A FUNCTIONAL language, the original list remains untouched.**
 
-can have list of tuples with multiple keys(not necessarily unique).
+Can have list of tuples with multiple keys(not necessarily unique).
 
-(various manipulation commands)
-
-Now, when the keys are known to be unique-HASH DICTIONARIES-ATTACH
-
-explicitly create but then work in a similar fashion with keyword module functions
-
-THEN COME MAPS.Now, Even if we are using keyword lists to implement the concept of name value pairs, we are essentially walkign through the whole list which might be unneccessary overhead.
-
+//(various manipulation commands)
+THEN COME MAPS.Now, Even if we are using keyword lists to implement the concept of name value pairs, we are essentially walking through the whole list which might be unnecessary overhead.
 hence,maps.
 
-ALso,unlike kerword lists,maps allow any type to be used as keys or values.
+Also,unlike keyword lists,maps allow any type to be used as keys or values.
 
-do discuss the concise notation when the keys are atoms.ATTACH
+//do discuss the concise notation when the keys are atoms.ATTACH
+Can do pattern matching with the whole of the record as well as with individual fields.
 
-can update,add as usual attach
-
-reading maps ,pattern matching
-
-both of the aove, reqd bruh?(not really)
-
-perfect exmaple is to attach that declaration with default values and also show the way we can acess the structure fields ith the &quot;dot&quot; notation. ATTACH
-
-pattern matching(?)
-
-can do with the whole of the record as well as with induvidual fiels.
-
-ATTCh the mixed example-
+<code attached>
 
 here , t is assigned the structure where planemo and distance are this t&#39;s plameno and height fiels respectively(thus the direct field matching) while the t itself is a structure as &quot;t.name&quot; is used, hence t has been matched as a whole to the structure tower.
 
-sidenote-var name can be same as field name. noted in above example, chhota sa .
+Now,time to add some behaviour to the strcure with the help of &quot;PROTOCOLS&quot;.
 
-now,time to add some behaviour to the strcure with the help of &quot;PROTOCOLS&quot;.
-
-attach exmaple.
+//attach exmaple.
 
 Here, valid?/1 itself is unimplemented and varies from structure to structure, obviously.
 
-a very important note is to observe the use of defimpl instead of def itself, which is not at all explained in the book as of now. It boils down to the basic difference between BEHAVIOUR and PROTOCOL.giving way to-polymomrphism in elixir
+A very important note is to observe the use of defimpl instead of def itself, which is not at all explained in the book as of now. It boils down to the basic difference between BEHAVIOUR and PROTOCOL.giving way to-polymomrphism in elixir
 
 \*\*\*\*\*
 
@@ -249,27 +206,20 @@ COPIED FROM THE SITE,could originally build more upon this.
 
 \*\*\*\*\*\*
 
-pretty printing, explain.
+## CHAPTER 8- HIGHER ORDER FUNCTIONS AND LIST COMPREHENSIONS
 
--------------------------------
+Higher order functions are functions that accept other functions as arguments.
+This chapter just explains the use of higher order functions to do various operations with lists like folding,splitting and so on.
 
-CHAPTER 8- HIGHER ORDER FUNCTIONS AND LIST COMPREHENSIONS
+//give example 8-1. throwback to chapter 2 where we saw that when assigning functions to variables, the variables.(argument) notation has to be used.
 
-his chapter just explains the use of higher order functions to do various operations with lists like folding,splitting and so on.ot very useful, as of now.
+//&amp;(capture) operator. give example.
 
-higher order functions are functions that accept other functions as arguments.
+//more fun with fn- can preserve the context and remembers the last initialized value of the variable x before the definition, change the value of x after that but still function definition preserves the old one.CLOSURE- ATTACH
 
-In elixir, it is pretty natural.
+Where to use such functions? Lists.
 
-give example 8-1. throwback to chapter 2 where we saw that when assinging functions to variables, the variables.(argument) notation has to be used.
-
-&amp;(capture) operator. give example.
-
-more fun with fn- can preserve the context and remembers the last initialised value of the variable x before the deinfiton, change the value of x after that but still function defintiion preserves the old one.CLOSURE- ATTACH
-
-now where to use such functions? Lists.
-
-say you want to square all the values of a list-
+Say you want to square all the values of a list-
 
 1.define function into variable and then enum.map
 
@@ -281,17 +231,13 @@ value \* value in a new list.&quot; You can also use ranges in a list comprehens
 
 value ← 1..3, do: value \* value .
 
-ATTACH EVERYthing for the above.
+//ATTACH EVERYthing for the above.
 
-filtering- see.
+## CHAPTER 9- Playing with processes. THIS IS THE FUN TImE.
 
-------------------------------------------------------
+It is from here that the we start to feel the real use of elixir. Processes are independent components built from functions that communicate with each other by sending and receiving messages
 
-CHAPTER 9- Playing with processes. THIS IS THE FUN TImE.
-
-It is from here that the we start to feel the real use of elixir. processes are independent components built from functions that communicate with each other by sending and receiving messages
-
-each process has a unique identifier-PID-Process Identifier , which can be accessed as follows ATTACH
+Each process has a unique identifier-PID-Process Identifier , which can be accessed as follows //ATTACH
 
 &quot;Elixir much prefers that you treat pids as abstractions.&quot;
 
@@ -301,7 +247,7 @@ flush()-
 
 recieve do
 
-Now,so far we have dealt with synchronous operations. However, that may not be the case when sending and recevining messages simulatenously.Hence,implementing functions asynchronously ,which is the first step to achieve concurrency, is attained by &quot;spawning&quot; processes from modules.
+Now,so far we have dealt with synchronous operations. However, that may not be the case when sending and receiving messages simultaneously. Hence,implementing functions asynchronously ,which is the first step to achieve concurrency, is attained by &quot;spawning&quot; processes from modules.
 
 attach exmaple(9-1)
 
@@ -309,19 +255,19 @@ passing it to the spawn function will turn the function into a &quot;free standi
 
 this idea isnt made very clear in the book though.
 
-also, we will need to make a recursive call so that it will run again and again for future incoming messages.
+Also, we will need to make a recursive call so that it will run again and again for future incoming messages.
 
 Attach parameter example to keep track to number of uncoming messages. Also, two message outputs may be recieved in a different order because of asynchronous behaviour.
 
-Now rather than always wanting to access a given process through a PID, we can associate a PID with an atom through register function. ATTACH
+Now rather than always wanting to access a given process through a PID, we can associate a PID with an atom through register function.// ATTACH
 
-whereis and unregister.(?)
+//whereis and unregister.(?)
 
 Elixir allows processes to be used by the entire system which intuitively seems to go against the thumb rule of &quot;not using global variables&quot;. However, if we look at registered processes as &quot;services&quot;, usable in mulitple contexts,we get useful &quot;entry points&quot; for our programs.(ok).
 
-passing incorrect arguments to a process will make the shell report an error and the process goes away. -processes are fragile.
+Passing incorrect arguments to a process will make the shell report an error and the process goes away. -processes are fragile.
 
-next, we move on to the communication of processes amongst themselves.Here, we send the PID back to the shell which can be seen in the shell on flushing.the send function defined inside drop sends to the PID specified by &quot;from&quot;, which is received from the shell, specified by self() as shown.
+Next, we move on to the communication of processes amongst themselves.Here, we send the PID back to the shell which can be seen in the shell on flushing.the send function defined inside drop sends to the PID specified by &quot;from&quot;, which is received from the shell, specified by self() as shown.
 
 CALLING PROCESS FROM ANOTHER PROCESS AND USING THE GUI TOOL FOR OBSERVING&lt;explain&gt;
 
@@ -331,19 +277,18 @@ drop\_pid is the pid for a process implementing drop.
 
 when this drop\_pid is passed to convert/1,we send the current PId with other parameters to drop\_pid.
 
---------------
 
-CHAPTER 10- Exceptions,Errors,Debugging
+## CHAPTER 10- Exceptions,Errors,Debugging
 
 The most common errors ever ecountered will be (in the order of their difficulty in debugging, from the easiest to most difficult)-
 
-1.compilation errors and compiler warnings
+1.Compilation errors and compiler warnings
 
 2.Runtime errors, those enocuntered while the code is running
 
 3.Logical errors, nothing wrong with the syntax and hence even more difficult to diagnose.
 
-we can &quot;try&quot; to implement a piece of code and then &quot;rescue&quot; in case any error is enocuntered,with the help of the try rescue construct.
+We can &quot;try&quot; to implement a piece of code and then &quot;rescue&quot; in case any error is encountered,with the help of the try rescue construct.
 
 ATTACH
 
@@ -359,13 +304,13 @@ to trace function calls and arguments passed- worth showing factorial exmaple
 
 ----------------------
 
-CHAPTER 11- STatic analysis,Typespecs,Testing
+## CHAPTER 11- Static analysis,Type specs,Testing
 
-STatic analysis, as the word &quot;static&quot; suggests is the process of debugging code without actually running the program. The use of a tool named (Dialyzer)(DIscepancy AnalYZer for ERlang programs) is discussed.
+Static analysis, as the word &quot;static&quot; suggests is the process of debugging code without actually running the program. The use of a tool named (Dialyzer)(DIscepancy AnalYZer for ERlang programs) is discussed.
 
-Typespecs, again as the name suggests can help us specify the types of each argument received by the function which makes  work for Dialyzer easier. This is done with the help of @spec notation before each fucntion definiton, ATTACH AN EXAMPLE any one.
+Type specs, again as the name suggests can help us specify the types of each argument received by the function which makes  work for Dialyzer easier. This is done with the help of @spec notation before each function definition, ATTACH AN EXAMPLE any one.
 
-Now comes unit testing.ATTACH A SIMPLE EXAMPLE. use allows tests to run parallely . Code is self explanatory.test is a macro(discussed later) followed by a string descirbing the test.
+Now comes unit testing.ATTACH A SIMPLE EXAMPLE. use allows tests to run parallely . Code is self explanatory.test is a macro(discussed later) followed by a string describing the test.
 
 can also have setup and teardown tests, i.e. tests runninng before and after each test.
 
@@ -373,19 +318,9 @@ setup\_all which shud return ok and on\_exit .
 
 can embed tests in our documentation using doctest
 
-----------------------------------
+## CHAPTER 13-GETTING STARTED WITH OTP
 
-CHAPTER 12- STORING STRUCTURED DATA
-
- use and import difference
-
-records and ETS
-
----------------------------
-
-CHAPTER 13-GETTING STARTED WITH OTP
-
-Process Oriented Programming is what we have been doing till now, thought we know that concurrency can give us problmes like race conditions.
+Process Oriented Programming is what we have been doing till now, thought we know that concurrency can give us problems like race conditions.
 
 For facilitating large scale projects which are meant to be machine and system independent, A set of libraries known as OTP- Open Telecom Platform has been created. Processes and their activites are formalised into  behaviours,most commonly-GenServer (generic server) and Superviser.
 
