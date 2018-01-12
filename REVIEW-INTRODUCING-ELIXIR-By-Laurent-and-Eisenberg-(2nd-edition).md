@@ -59,9 +59,25 @@ and then doing
 However, we know that as soon as we quit the shell variables and hence functions bound to them vanish which leads us to defining functions in modules wherein the NAMED functions(no more anonymous) can be accessed from anywhere, anytime.
 
 `defmodule Drop do 
- def fall_velocity(distance) do    :math.sqrt(2 * 9.8 * distance)  end
-  def mps_to_mph(mps) do   2.23693629 * mps  end
-  def mps_to_kph(mps) do   3.6 * mps  end end `
+
+         def fall_velocity(distance) do   
+ 
+                 :math.sqrt(2 * 9.8 * distance) 
+
+         end
+
+         def mps_to_mph(mps) do  
+
+                  2.23693629 * mps 
+         end
+
+         def mps_to_kph(mps) do 
+
+                  3.6 * mps   
+      
+         end  
+
+end `
       
 
 
