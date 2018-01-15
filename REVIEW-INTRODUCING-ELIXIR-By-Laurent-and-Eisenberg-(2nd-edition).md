@@ -406,6 +406,7 @@ gives
 
 %{earth: 9.8, mars: 3.71, moon: 1.6}
 
+```
 
 Also,unlike keyword lists,maps allow any type to be used as keys or values.
 
@@ -566,31 +567,76 @@ Now, so as to create a process, we do the following-
 ` pid = spawn(Bounce, :report, [])`
 
 Calling the spawn function with the module name as the first argument,the function name(as an atom) as the second, and the argument set in list form, will turn the function into a &quot;free standing&quot;process.The PID of this process created is returned from the spawn function and now sending any message to the pid will execute the function ASYNCHRONOUSLY.
-
 Note that an additional recursive call in the definition makes sure that the function run again and again for future incoming messages.
 
-Attach parameter example to keep track to number of uncoming messages. Also, two message outputs may be recieved in a different order because of asynchronous behaviour.
 
-Now rather than always wanting to access a given process through a PID, we can associate a PID with an atom through register function.// ATTACH
+We can also add a parameter to keep track to number of incoming messages.
 
-//whereis and unregister.(?)
+```elixir
 
-Elixir allows processes to be used by the entire system which intuitively seems to go against the thumb rule of &quot;not using global variables&quot;. However, if we look at registered processes as &quot;services&quot;, usable in mulitple contexts,we get useful &quot;entry points&quot; for our programs.(ok).
+defmodule Bounce do  
+        def report(count) do
+                new_count = receive do     
+                        msg -> IO.puts("Received #{count}: #{msg}")     
+                        count + 1    
+                end   
+                report(new_count)  
+        end 
+end 
 
-Passing incorrect arguments to a process will make the shell report an error and the process goes away. -processes are fragile.
+```
+Now rather than always wanting to access a given process through a PID, we can associate a PID with an atom through register function.
 
-Next, we move on to the communication of processes amongst themselves.Here, we send the PID back to the shell which can be seen in the shell on flushing.the send function defined inside drop sends to the PID specified by &quot;from&quot;, which is received from the shell, specified by self() as shown.
+`pid1 = spawn(Bounce, :report, [1]) `
 
-CALLING PROCESS FROM ANOTHER PROCESS AND USING THE GUI TOOL FOR OBSERVING&lt;explain&gt;
+and
 
-9-7 shows the way of calling a process from a process.
+`Process.register(pid1, :bounce) `
 
-drop\_pid is the pid for a process implementing drop.
+Now when we say
 
-when this drop\_pid is passed to convert/1,we send the current PId with other parameters to drop\_pid.
+`send(:bounce, :hello) `
 
+we get
 
-## CHAPTER 10-_EXCEPTIONS,ERRORS AND DEBUGGING_
+```
+:hello 
+Received 1: hello
+```
+Similarly, we can also get the PID corresponding to a name and also deregister a process.
+
+Passing incorrect arguments to a process will make the shell report an error and the process goes away.Thus,processes are fragile.
+
+Elixir allows processes to be used by the entire system which intuitively seems to go against the thumb rule of &quot;not using global variables&quot;. However, if we look at registered processes as &quot;services&quot;, usable in mulitple contexts,we get useful &quot;entry points&quot; for our programs.
+
+Next, we move on to the communication of processes amongst themselves.Here, we send the PID back to the shell which can be seen in the shell on flushing.The send function defined inside drop sends to the PID specified by &quot;from&quot;, which is received from the shell, specified by self() as shown.
+
+```elixir
+
+defmodule MphDrop do  
+
+        def mph_drop do    
+                drop_pid = spawn(Drop, :drop, [])   
+                convert(drop_pid) 
+        end
+
+        def convert(drop_pid) do    
+                receive do      
+                        {planemo, distance} ->  
+                                send(drop_pid, {self(), planemo, distance})       
+                                convert(drop_pid)      
+                        {planemo, distance, velocity} ->       
+                                mph_velocity = 2.23693629 * velocity   
+                                IO.write("On #{planemo}, a fall of #{distance} meters ")
+                                IO.puts("yields a velocity of #{mph_velocity} mph.")     
+                                convert(drop_pid) 
+                end  
+        end 
+end 
+
+```
+
+## CHAPTER 10-EXCEPTIONS,ERRORS AND DEBUGGING
 
 The most common errors ever ecountered will be (in the order of their difficulty in debugging, from the easiest to most difficult)-
 
