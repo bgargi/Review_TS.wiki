@@ -795,7 +795,7 @@ use GenServer
              {:ok, %State{}}  
         end
  
-        #Handles synchronous calls
+        #Handles synchronous calls,triggered by GenServer.call
 
         def handle_call(request, _from, state) do    
              distance = request    
@@ -804,7 +804,7 @@ use GenServer
              {:reply, reply, new_state}  
         end
 
-        #Handles asynchronous calls
+        #Handles asynchronous calls,triggered by GenServer.cast
 
         def handle_cast(_msg, state) do    
              IO.puts("So far, calculated #{state.count} velocities.")   
@@ -817,7 +817,7 @@ use GenServer
              {:noreply, state}  
         end
 
-        #Cleaning up the process
+        #Cleaning up the process,triggered by failure or shutdown
 
         def terminate(_reason, _state) do    
              {:ok}  
@@ -855,3 +855,34 @@ Quoting directly because nicely explained-
 
 NOTE-init gets called only when start\_link sets up the service. It does not get called if you recompiled the code. If your new code requires any changes to the structure of its state, your code will break the next time it&#39;s called.
 
+Now we talk about process management, for which we have a SUPERVISOR.
+
+```elixir
+
+defmodule DropSup do 
+use Supervisor
+           # convenience method for startup
+
+           def start_link do    
+                     Supervisor.start_link(__MODULE__, [], [{:name, __MODULE__}]) 
+           end
+
+           # supervisor callback
+
+           def init([]) do    
+                     child = [worker(DropServer, [], [])]    
+                     supervise(child, [{:strategy, :one_for_one}, {:max_restarts, 1},      {:max_seconds, 5}]) 
+           end
+
+           # Internal functions (none here) 
+
+end
+
+```
+
+* The init/1 function’s job is to specify the process or processes that the supervisor is to keep track of, and specify how it should handle failure.
+* The worker/3 function specifies a module that the supervisor should start, its argument list, and any options to be given to the worker’s start_link function. In this example, there is only one child process to supervise, and the options are given as list of key/value tuples.
+* The supervise/2 function takes the list of child processes as its first argument and a list of options as its second argument.
+The :strategy of :one_for_one tells OTP that it should create a new child process every time a process that is supposed to be :permanent (the default) fails
+* The next two values define how often the worker processes can crash before terminating the supervisor itself. 
+* The supervise function takes those arguments and creates a data structure that OTP will use. By default, this is a :permanent service, so the supervisor should always restart a child when it fails.
