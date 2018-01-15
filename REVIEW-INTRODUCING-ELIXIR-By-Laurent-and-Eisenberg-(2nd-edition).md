@@ -1,4 +1,4 @@
-# **Introducing Elixir by Laurent and Eisenberg-TECHNICAL REVIEW**
+# **Review - Introducing Elixir by Laurent and Eisenberg**
 
 ## INTRODUCTION 
 
@@ -12,8 +12,10 @@ It is worth nothing that time and again, through subtle sentences, the reader is
 
 The book also recommends using Mix, a build tool that comes with Elixir and helps in creation, compilation and testing of the code written.
 
+Side note- The reader should follow the sequence of chapters as 3 then 5 ,then 4 then 6. The current order breaks the flow, because chapter 6 focuses back on recursion.
 
-## CHAPTER 1-_GETTING COMFORTABLE_
+
+## CHAPTER 1-GETTING COMFORTABLE
 This chapter talks about setting up Erlang and Elixir on the user machine. Basic commands have been explained, as shown-
 
 * Moving through files and directories
@@ -36,7 +38,7 @@ while
 
 * Since this might not be always feasible, the concept of variables is introduced.
 
-## CHAPTER 2-_FUNCTIONS AND MODULES_
+## CHAPTER 2-FUNCTIONS AND MODULES
 
 Functions are introduced, which are reusable bits of logic in the code.
 
@@ -98,7 +100,7 @@ A nice syntax feature of Elixir is that it allows us to drop the parentheses whe
 
 This chapter also introduces BEAM (Bogdans Erlang Abstract Machine) which is an equivalent virtual machine which interprets BEAM code produced after compilation.It can be thought of as an 'equivalent' for JVM ,in case of Java.
 
-## CHAPTER 3-_ATOMS,TUPLES AND PATTERN MATCHING_
+## CHAPTER 3-ATOMS,TUPLES AND PATTERN MATCHING
 
 This chapter introduces another data type-atoms which make our code much more readable by the virtue of a pattern matching.They are identified by the following syntax- `:atom_name` .
 
@@ -187,7 +189,7 @@ The below example shows "encapsulating" arguments with tuples and achieving abst
 
 ```
 
-## CHAPTER 4-_LOGIC AND RECURSION_
+## CHAPTER 4-LOGIC AND RECURSION
 
 We come across more natural way of carrying out pattern matching and comparisons** within **the function body by talking about two constructs-cond and case.
 
@@ -221,7 +223,7 @@ end
 
 More readable statements offered by elixir, like &quot;if,&quot; and &quot;unless.
 
-Basic yet elegant examples of recursion are introduced,by using the classic example of calculating the factorial.The counting down techinique is illustrated here-(note the use of guards)
+Basic yet elegant examples of recursion are introduced,by using the classic example of calculating the factorial.The counting down technique is illustrated here-(note the use of guards).
 
 ```elixir
 
@@ -238,48 +240,96 @@ defmodule Fact do
 end 
 ```
 
-## CHAPTER 5-_COMMUNICATING WITH HUMANS_
+The reader should try doing the same with a counting up approach.
 
-Side note- The reader should follow the sequence of chapters as 3 then 5 ,then 4 then 6. The current order breaks the flow, because chapter 6 focuses back on recursion.
+## CHAPTER 5-COMMUNICATING WITH HUMANS
+We are introduced with yet another standard data type, which are strings. They are specified within double quotes.
 
-Inspect allows wrapping for interpolating values to intuitively coming across as strings,say tuples.
+There are a number of operations allowed,for example-
 
-The chapter also introduces == and === but doesn't really tell what the difference is, which is noticed when comparing integers and floats. (=== is more strict)
+1.Concatenation - <>
 
-**Important thing to note is that no functions available for changing strings since we are working with a model where contents of a variable aren't changed but only can be transformed(roots of functional programming)**
+`"el" <> "ixir"`   results in "elixir"
 
-Multiline strings introduced, only difference being that they open and close with &quot;&quot;&quot;.
+2.Interpolation of variables or results into a string - #{}
+```elixir
+a = "this"
+b = "The value of a is #{a}"
+b = "The value of a is this"
+```
+This works for values that can intuitively be interpreted as strings. On the contrary, we want to work with something like tuples, we can use `#{inspect a}`.
 
-_//SIgils-not much clarity_
+3.The chapter also introduces == and === but doesn't really tell what the difference is, which is noticed when comparing integers and floats. (=== is more strict)
 
-Majorly introduces the user interaction part,sort of a correspondence of taking input directly from the user NOT through the shell.
+4.**An important thing to note is that there are no functions available for changing strings , since we are working with a model where contents of a variable aren't changed but can only be transformed(roots of functional programming)**
 
-Receiving a few characters- use IO.gets. Good thing, we can also give a prompt message in the function. Default argument value is 1.However,there is a buffer associated with it.
+5.Multi-line strings(also called heredocs) are introduced-enclosed within triple quotes-""" """.
 
-Rather use IO.getn to get a whole line input from user.
+Now, we may want to interact with the user directly and NOT through the shell. We can use the following functions for the same-
 
-## CHAPTER 6-_LISTS_
+1.The IO.getn function is used for receiving a few characters.
 
-Introduces basic operations on lists,also suggests that if lots of data variation then use tuples,else lists.
-Some features -
-1. List flattening, and concatenation to avoid nesting of lists within lists (which is usually not our intention while working with 2 lists,hence the functions discussed).
+`IO.getn("What is the input?",2)`
 
-The head and tail structure of lists in elixir helps understand the &quot;counting down style&quot; of recursion very clearly, because a list is processed as having a head and a tail,.Process the head,extract the rest of the elements i.e. the tail and make a recursive call again so as to again get a head and a tail. This is repeated until we reach the last element. (and the tail becomes empty).
+The first argument is a prompt message while the second argument specifies the number of characters to be input.
+However, if there is a character mismatch, there maybe characters left in the buffer due to which reading lines of input is preferred,leaving the buffer empty.
 
-A sort of a throw back to the fact that strings in single quotes are lists hence you can pass them also to the function though get strange results.
+2.The IO.gets function can be used to get a whole line input from user.Takes input till enter pressed.
 
-//ATTACH  CODE
+`IO.getn("What is the input?")`
 
-**RECURSION-again an element of functional languages**
+## CHAPTER 6-LISTS
 
-//this extraction of head and tail done through pattern matching -- ATTACH CODE
-//product example- &quot;catcher function&quot;-sort of a &quot;gateway&quot;- which calls the real working function ATTACH
+Enriching the tuple structure, lists are introduced which are ordered sets of elements. It is suggested that in case of lots of data variation, tuples should be used,else lists.
 
-**LINE-&quot;REALLY CANT CHANGE A LIST AND HENCE MODIFYING OR COVERTING MEANS MAKING A NEW LIST-FUNCTIONAL PROGAMMING glimpse&quot;**
+Some basic operations on lists-
 
-PASCALS TRIANGLE EXAMPLE(?)
+1. List flattening and concatenation to avoid nesting of lists within lists (which is usually not our intention while working with 2 lists).
 
-## CHAPTER 7-_NAME VALUE PAIRS_
+```elixir
+
+a = [1, [2, 4, 8], 16, 32] 
+List.flatten(a) gives [1, 2, 4, 8, 16, 32] 
+
+c = [1, 2, 4] 
+d = [8, 16, 32] 
+Enum.concat(c, d) gives [1, 2, 4, 8, 16, 32]
+c++d also gives [1, 2, 4, 8, 16, 32]
+
+```
+
+The head and tail structure of lists in elixir helps understand the &quot;counting down style&quot; of recursion very clearly, because a list is processed as having a head and a tail.Process the head,extract the rest of the elements i.e. the tail and make a recursive call again so as to again get a head and a tail. This is repeated until we reach the last element. (and the tail becomes empty).
+
+Given below is a code which helps us understand product calculation of elements of a list,using recursion and the concept of head and tail.Note how the extraction of head and tail done through pattern matching is done.
+
+```elixir
+
+ defmodule Overall do 
+
+                 def product([]) do
+                         0  
+                 end
+
+                 def product(list) do  
+                         product(list, 1) 
+                 end
+
+                 def product([], accumulated_product) do 
+                         accumulated_product  
+                 end
+
+                 def product([head | tail], accumulated_product) do  
+                         product(tail, head * accumulated_product) 
+                 end
+end
+
+```
+
+The variable accumulated_product stores the product,and an empty list is assumed to have the value 0. The second function clause acts as a &quot;catcher function&quot;-sort of a &quot;gateway&quot;- which calls the real working function. 
+
+A throw back to the fact that strings in single quotes are lists hence we can pass them to the function too ,though get strange results.
+
+## CHAPTER 7-NAME VALUE PAIRS
 
 This chapter takes us through various ways of organizing data, enriching the structure further and further as we move from tuples to keyword lists and maps, to structures.
 
