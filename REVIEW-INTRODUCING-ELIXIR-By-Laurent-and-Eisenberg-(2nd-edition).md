@@ -648,35 +648,123 @@ The most common errors ever ecountered will be (in the order of their difficulty
 
 We can &quot;try&quot; to implement a piece of code and then &quot;rescue&quot; in case any error is encountered,with the help of the try rescue construct.
 
-ATTACH
+```elixir
 
-after clause will always run irrespective of whether an error was enocuntered or not. it is similar to &quot;finally&quot; in java.
+defmodule Drop do 
+       def fall_velocity(planemo, distance) do   
+               try do      
+                       gravity = case planemo do
+                                         :earth -> 9.8        
+                                         :moon -> 1.6      
+                                         :mars -> 3.71     
+                                 end      
+                       :math.sqrt(2 * gravity * distance)    
+               rescue     
+                       ArithmeticError -> {:error, "Distance must be non-negative"}      
+                       CaseClauseError -> {:error, "Unknown planemo #{planemo}"}    
+               end  
+       end 
+end 
 
-Introduces &quot;logging&quot; eroors, only a small extension of IO.puts to help in debugging. But can be used to log to anywhere.
+```
 
-Tracing messages-
+An 'after' clause will always run irrespective of whether an error was encountered or not. It is similar to &quot;finally&quot; in java.
 
-:dbg module
+This chapter also introduces &quot;logging&quot; errors, only a small extension of IO.puts to help in debugging,or logging to other places.
 
-to trace function calls and arguments passed- worth showing factorial exmaple
+Tracing messages with the help of :dbg module
 
-----------------------
+To illustrate tracing function calls and arguments passed,let us examine the factorial function using the counting up technique. 
 
-## CHAPTER 11-_STATIC ANALYSIS,TYPESPECS AND TESTING_
+```elixir
+
+defmodule Fact do
+
+        def factorial(n) when n > 1 do    
+                IO.puts("Calling from #{n}.")    
+                result = n * factorial(n - 1)    
+                IO.puts("#{n} yields #{result}.")    
+                result  
+        end
+
+        def factorial(n) when n <= 1 do    
+                IO.puts("Calling from 1.")    
+                IO.puts("1 yields 1.")    
+                1  
+        end 
+end 
+
+```
+
+
+The following will then help us trace-
+
+`:dbg.tracer()`
+
+` :dbg.tpl(Fact, :factorial, [])`
+
+then 
+
+` Fact.factorial(4) `
+
+will give
+
+```
+1 yields 1.
+(<0.26.0>) call 'Elixir-Fact':factorial(4) 
+(<0.26.0>) call 'Elixir-Fact':factorial(1,4,1) 
+2 yields 2. 
+(<0.26.0>) call 'Elixir-Fact':factorial(2,4,1)
+3 yields 6. 
+(<0.26.0>) call 'Elixir-Fact':factorial(3,4,2) 
+4 yields 24. 
+(<0.26.0>) call 'Elixir-Fact':factorial(4,4,6) 
+finished! 
+(<0.26.0>) call 'Elixir-Fact':factorial(5,4,24) 
+24
+
+```
+
+Note that the trace is happening in a separate process, the lineup is not exactly how we would want it to be.
+
+
+## CHAPTER 11-STATIC ANALYSIS,TYPESPECS AND TESTING
 
 Static analysis, as the word &quot;static&quot; suggests is the process of debugging code without actually running the program. The use of a tool named (Dialyzer)(DIscepancy AnalYZer for ERlang programs) is discussed.
 
-Type specs, again as the name suggests can help us specify the types of each argument received by the function which makes  work for Dialyzer easier. This is done with the help of @spec notation before each function definition, ATTACH AN EXAMPLE any one.
+Type specs, again as the name suggests can help us specify the types of each argument received by the function which makes  work for Dialyzer easier. This is done with the help of @spec notation before each function definition.
 
-Now comes unit testing.ATTACH A SIMPLE EXAMPLE. use allows tests to run parallely . Code is self explanatory.test is a macro(discussed later) followed by a string describing the test.
+```elixir
 
-can also have setup and teardown tests, i.e. tests runninng before and after each test.
+@spec fall_velocity({atom(), number()}, number()) :: float()   
+def fall_velocity({_planemo, gravity}, distance) when distance > 0 do        
+        :math.sqrt(2 * gravity * distance)    
+end
 
-setup\_all which shud return ok and on\_exit .
+```
 
-can embed tests in our documentation using doctest
+Now comes unit testing.
 
-## CHAPTER 13-_GETTING STARTED WITH OTP_
+```elixir
+
+defmodule DropTest do  
+use ExUnit.Case, async: true
+
+            test "Zero distance gives zero velocity" do    
+                   assert Drop.fall_velocity(:earth,0) == 0 
+            end
+
+            test "Mars calculation correct" do    
+                   assert Drop.fall_velocity(:mars, 10) == :math.sqrt(2 * 3.71 * 10) 
+            end 
+end 
+
+```
+In the above code,the `async:true` allows tests to run parallely 
+
+Can also have setup and teardown tests, i.e. tests running before and after each test.
+
+## CHAPTER 13-GETTING STARTED WITH OTP
 
 Process Oriented Programming is what we have been doing till now, thought we know that concurrency can give us problems like race conditions.
 
