@@ -58,7 +58,7 @@ and then doing
 
 However, we know that as soon as we quit the shell variables and hence functions bound to them vanish which leads us to defining functions in modules wherein the NAMED functions(no more anonymous) can be accessed from anywhere, anytime.
 
-`defmodule Drop do 
+```defmodule Drop do 
 
          def fall_velocity(distance) do   
                  :math.sqrt(2 * 9.8 * distance) 
@@ -72,13 +72,13 @@ However, we know that as soon as we quit the shell variables and hence functions
                   3.6 * mps      
          end  
 
-end`
+end```
    
-def and defp keywords help us determine the scope of the function(defp makes a function in a module private, not accessible by other modules).
+The def and defp keywords help us determine the scope of the function(defp makes a function in a module private, not accessible by other modules).
 
 A nice syntax feature of Elixir is that it allows us to drop the parentheses when calling a function defined within modules, thus reducing crowding and typing efforts if that appeals to us.
 
-This chapter also introduces BEAM (Bogdans Erlang ABstract Machine) which is an equivalent virtual machine which interprets BEAM code produced after compilation.It can be thought of as an 'equivalent' for JVM .
+This chapter also introduces BEAM (Bogdans Erlang Abstract Machine) which is an equivalent virtual machine which interprets BEAM code produced after compilation.It can be thought of as an 'equivalent' for JVM ,in case of Java.
 
 ------------------------------
 
