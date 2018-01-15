@@ -494,30 +494,42 @@ Imagine a scenario where you have a series of varying data types that you need t
 
 ## CHAPTER 8-HIGHER ORDER FUNCTIONS AND LIST COMPREHENSIONS
 
-Higher order functions are functions that accept other functions as arguments.
-This chapter just explains the use of higher order functions to do various operations with lists like folding,splitting and so on.
+Higher order functions are functions that accept other functions as arguments.This chapter just explains the use of higher order functions and their applications when dealing with lists.
 
-//give example 8-1. throwback to chapter 2 where we saw that when assigning functions to variables, the variables.(argument) notation has to be used.
+A sample definition-
 
-//&amp;(capture) operator. give example.
+```elixir
 
-//more fun with fn- can preserve the context and remembers the last initialized value of the variable x before the definition, change the value of x after that but still function definition preserves the old one.CLOSURE- ATTACH
+defmodule Hof do  
+        def tripler(value, function) do 
+                3 * function.(value) 
+        end 
+end
 
-Where to use such functions? Lists.
+```
 
-Say you want to square all the values of a list-
+Now, we can see the working as-
 
-1.define function into variable and then enum.map
+```elixir
 
-2.list comprehensions for do
+ Hof.tripler(6, fn(value) -> 20 * value end) 
 
-worth quoting the way this is meant to be read out- For each value in list list , create an entry
+which gives
 
-value \* value in a new list.&quot; You can also use ranges in a list comprehension: for
+360
 
-value ← 1..3, do: value \* value .
+```
 
-//ATTACH EVERYthing for the above.
+Throwback to chapter 2 where we saw that when assigning functions to variables, the variables.(argument) notation has to be used.
+
+Where do such functions come to our use? Lists.Say we want to square all the values of a list-
+
+1.`  Enum.map(1..3, square) ` which gives `[1, 4, 9]`
+
+2.` for value <- list, do: value * value ` 
+
+which is known as list comprehension.
+Worth quoting the way this is meant to be read out- For each value in list list , create an entry value \* value in a new list.&quot; You can also use ranges in a list comprehension: for value ← 1..3, do: value \* value .
 
 ## CHAPTER 9-_PLAYING WITH PROCESSES._
 
