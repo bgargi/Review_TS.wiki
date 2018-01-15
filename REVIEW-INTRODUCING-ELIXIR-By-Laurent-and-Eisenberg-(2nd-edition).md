@@ -768,55 +768,90 @@ Can also have setup and teardown tests, i.e. tests running before and after each
 
 Process Oriented Programming is what we have been doing till now, thought we know that concurrency can give us problems like race conditions.
 
-For facilitating large scale projects which are meant to be machine and system independent, A set of libraries known as OTP- Open Telecom Platform has been created. Processes and their activites are formalised into  behaviours,most commonly-GenServer (generic server) and Superviser.
+For facilitating large scale projects which are meant to be machine and system independent, a set of libraries known as OTP- Open Telecom Platform has been created. Processes and their activities are formalized into  behaviors,most commonly-GenServer (generic server) and Supervisor.
 
-gen\_fsm(finite state machine) and gen\_event behaviours.
+Along with this,the Mix tool can help us encapsulate the OTP code into a single runnable system.
 
-the Mix tool can help us encapsulate the OTP code into a single runnable system.
+Till now we have been creating processes,sending messages from one process to another and so on.We can neatly implement these functionalities with the help of genserver.
 
-Till now we have been creating processes,sending messages from one process to another and so on,all these are neatly implemented with the help of genserver
+```elixir
 
-13-1, lets explain function to function.
+defmodule DropServer do  
+use GenServer
 
-module name should imply that we are going to comply with the genserver model.
+        defModule State do
+             defstruct count: 0  
+        end
 
-&quot;use genserver&quot; says that we will use the library
+        # This is a convenience method for startup,sets up the process
+ 
+        def start_link do    
+             GenServer.start_link(__MODULE__, [], [{:name, __MODULE__}])  
+        end
 
-attach table
+        # These are the callbacks that GenServer.Behaviour will use  
+ 
+        def init([]) do    
+             {:ok, %State{}}  
+        end
+ 
+        #Handles synchronous calls
 
-Inside the DropServer module, we have defined another modulei.e. a nested module, note the use of def\*M\*odule called &quot;State&quot;.Structure created keeps track of the number of calls made.can have more than one field regarding the context.
+        def handle_call(request, _from, state) do    
+             distance = request    
+             reply = {:ok, fall_velocity(distance)}
+             new_state = %State{count: state.count + 1}    
+             {:reply, reply, new_state}  
+        end
 
-the start\_linkn function isnt really required, will just start up the process.
+        #Handles asynchronous calls
 
-\_\_MODULE\_\_ returns the name of the current module,used as the name for this process
+        def handle_cast(_msg, state) do    
+             IO.puts("So far, calculated #{state.count} velocities.")   
+             {:noreply, state}  
+        end
 
-the next argument will be the list of arguments to be passed to the module.
+        #Deals with non OTP random messages
 
-next argment is a list of &quot;options&quot;. here, it is registered with all associated noted.
+        def handle_info(_info, state) do    
+             {:noreply, state}  
+        end
 
-quoting directly because nicely explained-
+        #Cleaning up the process
 
-nit/1 creates a new
+        def terminate(_reason, _state) do    
+             {:ok}  
+        end
 
-state structure instance whose count field is zero—no velocities have yet been calcula‐
+        #Lets us switch out code without losing state
 
-ted. The two functions that do most of the work here are handle\_call/3 and han
+        def code_change(_old_version, state, _extra) do    
+             {:ok, state}  
+        end
 
-dle\_cast/2 . For this demonstration, handle\_call/3 expects to receive a distance in
+        # internal function  
+        def fall_velocity(distance) do    
+              :math.sqrt(2 * 9.8 * distance)  
+        end
 
-meters and returns a velocity for a fall from that height on earth, while
+end 
 
-handle\_cast/2 is a trigger to report the number of velocities calculated.
+```
+We will go through the above function by function. There are some direct quotes from the book itself.
+* The module name should imply that we are going to comply with the genserver model.
 
-handle\_call/3 makes synchronous communications between Erlang processes sim‐
+* &quot;use genserver&quot; says that we will use the library.
 
-ple.
+Inside the DropServer module, we have defined another module i.e. a nested module, note the use of def\*M\*odule called &quot;State&quot;.Structure created keeps track of the number of calls made.We can have more than one field regarding the context.
 
-init gets called
+The start\_linkn function isnt really required, will just start up the process.\_\_MODULE\_\_ returns the name of the current module,used as the name for this process.The next argument will be the list of arguments to be passed to the module.Next argument is a list of &quot;options&quot;. Here, it is registered with all associated noted.
 
-only when start\_link sets up the service. It does not get called if you recompiled the
+Quoting directly because nicely explained-
 
-code. If your new code requires any changes to the structure of its state, your code
+* init/1 creates a newstate structure instance whose count field is zero—no velocities have yet been calculated.
+* The two functions that do most of the work here are handle\_call/3 and handle\_cast/2 .
+* For this demonstration, handle\_call/3 expects to receive a distance in meters and returns a velocity for a fall from that height on earth, while handle\_cast/2 is a trigger to report the number of velocities calculated.
+* handle\_call/3 makes synchronous communications between Erlang processes simple.
 
-will break the next time it&#39;s called.
-***
+NOTE-init gets called only when start\_link sets up the service. It does not get called if you recompiled the code. If your new code requires any changes to the structure of its state, your code will break the next time it&#39;s called.
+
