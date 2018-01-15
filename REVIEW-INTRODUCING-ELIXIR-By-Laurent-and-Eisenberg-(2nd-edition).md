@@ -337,7 +337,7 @@ This chapter takes us through various ways of organizing data, enriching the str
 
 **A side note mentions that &quot;all these functions create copies or new versions of the list, as in elixir BEING A FUNCTIONAL language, the original list remains untouched.**
 
-*** Want name value pairs in the most basic sense?-KEYWORD LIST**
+* **Want name value pairs in the most basic sense?-KEYWORD LIST**
 
 It is a list containing key and value pairs,with the intention of "calling out things by name", where the key is usually an atom. Elixir recognizes this format known as the keyword list format .
 The KEYWORD module provides various functions for accessing,deleting and adding elements to such a list.
@@ -379,7 +379,7 @@ gives
 Can further extend to lists of tuples with multiple keys(not necessarily unique).
  
 
-*** Want the keys to be unique?- HASH DICTIONARIES**
+* **Want the keys to be unique?- HASH DICTIONARIES**
 
 ```elixir
 
@@ -393,7 +393,7 @@ gives
 
 Similar operations on hash dicitonaries can be used, as was the case with keyword lists.
 
-* Dont want to traverse a list and have a &quot;direct access&quot; organisation?-MAP
+* **Dont want to traverse a list and have a &quot;direct access&quot; organisation?-MAP**
 
 Even if we are using keyword lists to implement the concept of name value pairs, we are essentially walking through the whole list which might be unnecessary overhead.
 Hence,maps.
@@ -419,7 +419,7 @@ gives
 
 ```
 
-*** Want a map but keep track of key names and not use invalid keys? -STRUCTURE**
+* **Want a map but keep track of key names and not use invalid keys? -STRUCTURE**
 
 ```elixir
 
@@ -429,7 +429,7 @@ end
 
 ```
 
-With structures, wecCan do pattern matching with the whole of the record as well as with individual fields,as shown-
+With structures, we can do pattern matching with the whole of the record as well as with individual fields,as shown-
 
 ```elixir
 
@@ -482,20 +482,17 @@ defimpl Valid, for: Planemo do
                  p.gravity >= 0 && p.diameter >= 0 &&    p.distance_from_sun >= 0 
         end 
 end 
+```
 
 A very important note is to observe the use of defimpl instead of def itself, which is not at all explained in the book as of now. It boils down to the basic difference between BEHAVIOR and PROTOCOL,giving way to-polymorphism in elixir.
 
-\*\*\*\*\*
-
-quoting from https://www.djm.org.uk/posts/elixir-behaviours-vs-protocols-what-is-the-difference/
+_**quoting from https://www.djm.org.uk/posts/elixir-behaviours-vs-protocols-what-is-the-difference/**_
 
 Protocols allow the defining of interfaces (a series of functions) which can go on to be implemented by any data type and then used generically; and Behaviours define a common interface to a module, so that modules can be used (Means we can have many defimpl?)
 
 Imagine a scenario where you have a series of varying data types that you need to print information about. Each data type stores its data in a unique way and has unique properties, and you also want the function to be able to work with data types that other developers may bring to the table. Here is where we would write a Protocol, perhaps named Info which contains a function called info that takes one argument - the data type instance to print information about. The various data types would then implement the Info protocol by defining their own implementations of the info function which each print information about the type instance that is helpful to the user.
 
-\*\*\*\*\*\*
-
-## CHAPTER 8-_HIGHER ORDER FUNCTIONS AND LIST COMPREHENSIONS_
+## CHAPTER 8-HIGHER ORDER FUNCTIONS AND LIST COMPREHENSIONS
 
 Higher order functions are functions that accept other functions as arguments.
 This chapter just explains the use of higher order functions to do various operations with lists like folding,splitting and so on.
