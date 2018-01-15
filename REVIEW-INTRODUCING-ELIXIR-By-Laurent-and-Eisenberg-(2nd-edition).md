@@ -529,31 +529,45 @@ Where do such functions come to our use? Lists.Say we want to square all the val
 2.` for value <- list, do: value * value ` 
 
 which is known as list comprehension.
-Worth quoting the way this is meant to be read out- For each value in list list , create an entry value \* value in a new list.&quot; You can also use ranges in a list comprehension: for value ← 1..3, do: value \* value .
+Worth quoting the way this is meant to be read out-" For each value in list list , create an entry value \* value in a new list.You can also use ranges in a list comprehension: for value ← 1..3, do: value \* value ."
 
-## CHAPTER 9-_PLAYING WITH PROCESSES._
+## CHAPTER 9-PLAYING WITH PROCESSES
 
-It is from here that the we start to feel the real use of elixir. Processes are independent components built from functions that communicate with each other by sending and receiving messages
+Processes are independent components built from functions that communicate with each other by sending and receiving messages.It is from here that the we start to feel the real use of elixir. 
 
-Each process has a unique identifier-PID-Process Identifier , which can be accessed as follows //ATTACH
+Each process has a unique identifier, known as the Process Identifier(PID) , which can be accessed as follows-
+
+` self()  ` gives the shell process PID.
 
 &quot;Elixir much prefers that you treat pids as abstractions.&quot;
 
-send message-
+Sending a message to a given PID-
 
-flush()-
+`send(self(), :test1)`  gives :test1 on the shell.
 
-recieve do
+The function flush() can be used to see what is remaining in the mailbox. Flushing removes these messages too.
 
 Now,so far we have dealt with synchronous operations. However, that may not be the case when sending and receiving messages simultaneously. Hence,implementing functions asynchronously ,which is the first step to achieve concurrency, is attained by &quot;spawning&quot; processes from modules.
 
-attach exmaple(9-1)
+```elixir
 
-passing it to the spawn function will turn the function into a &quot;free standing&quot;process . the PID of the process created is returned from the spawn function and now sending any message to the pid will execute the function ASYNCHRONOUSLY.
+defmodule Bounce do  
+        def report do    
+                receive do     
+                        msg -> IO.puts("Received #{msg}")    
+                        report()
+                end  
+        end 
+end
 
-this idea isnt made very clear in the book though.
+```
+Now, so as to create a process, we do the following-
 
-Also, we will need to make a recursive call so that it will run again and again for future incoming messages.
+` pid = spawn(Bounce, :report, [])`
+
+Calling the spawn function with the module name as the first argument,the function name(as an atom) as the second, and the argument set in list form, will turn the function into a &quot;free standing&quot;process.The PID of this process created is returned from the spawn function and now sending any message to the pid will execute the function ASYNCHRONOUSLY.
+
+Note that an additional recursive call in the definition makes sure that the function run again and again for future incoming messages.
 
 Attach parameter example to keep track to number of uncoming messages. Also, two message outputs may be recieved in a different order because of asynchronous behaviour.
 
