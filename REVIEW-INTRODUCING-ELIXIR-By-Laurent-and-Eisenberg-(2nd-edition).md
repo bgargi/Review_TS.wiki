@@ -331,50 +331,159 @@ A throw back to the fact that strings in single quotes are lists hence we can pa
 
 ## CHAPTER 7-NAME VALUE PAIRS
 
+Tuples and lists aren't enough because tuples can contain a variety of types which can lead to maintenance issues, on the contrary yet a similar problem is that lists are also &quot;just a sequence of often similar parts&quot;.
+
 This chapter takes us through various ways of organizing data, enriching the structure further and further as we move from tuples to keyword lists and maps, to structures.
-
-Want name value pairs in the most basic sense?-KEYWORD LIST
-
-Want the keys to be unique?- HASH DICTIONARIES
-
-Dont want to traverse a list and have a &quot;direct access&quot; organisation?-MAP
-
-Want a map but keep track of key names and not use invalid keys? -STRUCTURE
-
-Thus we enriched the structure all the way down.
-
-Tuples can contain a variety of types which can lead to maintainence issues, on the contrary yet a similar problem is that lists are also &quot;just a sequence of often similar parts&quot;.
-
-KEYWORD LISTS-list containing key and value pairs,with the intention of "calling out things by name", where the key is usually an atom. Elixir recognizes this format known as the keyword list format .//- ATTACH
-
-//THROWBACK- from the previous chapter we can also do this, by zipping two lists with one lists containing the atoms and //the other containing the corresponding values,then using Enum.zip-ATTACH
-
-KEYWORD module provides various functions for accessing,deleteing and adding elements to such a list. ATTACH EXAMPLES.
 
 **A side note mentions that &quot;all these functions create copies or new versions of the list, as in elixir BEING A FUNCTIONAL language, the original list remains untouched.**
 
-Can have list of tuples with multiple keys(not necessarily unique).
+*** Want name value pairs in the most basic sense?-KEYWORD LIST**
 
-//(various manipulation commands)
-THEN COME MAPS.Now, Even if we are using keyword lists to implement the concept of name value pairs, we are essentially walking through the whole list which might be unnecessary overhead.
-hence,maps.
+It is a list containing key and value pairs,with the intention of "calling out things by name", where the key is usually an atom. Elixir recognizes this format known as the keyword list format .
+The KEYWORD module provides various functions for accessing,deleting and adding elements to such a list.
+
+
+``` elixir
+
+atomic_weights = [hydrogen: 1.008, carbon: 12.011, sodium: 22.99] 
+
+gives
+
+[hydrogen: 1.008, carbon: 12.011, sodium: 22.99]
+
+```
+Some of the operations permitted-
+
+```elixir
+
+ Keyword.get(atomic_weights, :hydrogen) 
+
+gives
+
+1.008 
+
+Keyword.has_key?(atomic_weights, :carbon) 
+
+gives
+
+true
+
+Keyword.put_new(atomic_weights, :helium, 4.0026) 
+
+gives
+
+[helium: 4.0026, hydrogen: 1.008, carbon: 12.011, sodium: 15.999]
+
+
+```
+Can further extend to lists of tuples with multiple keys(not necessarily unique).
+ 
+
+*** Want the keys to be unique?- HASH DICTIONARIES**
+
+```elixir
+
+planemo_hash = Enum.into([earth: 9.8, moon: 1.6, mars: 3.71], HashDict.new())
+
+gives
+
+#HashDict<[earth: 9.8, mars: 3.71, moon: 1.6]> 
+
+```
+
+Similar operations on hash dicitonaries can be used, as was the case with keyword lists.
+
+* Dont want to traverse a list and have a &quot;direct access&quot; organisation?-MAP
+
+Even if we are using keyword lists to implement the concept of name value pairs, we are essentially walking through the whole list which might be unnecessary overhead.
+Hence,maps.
+
+```elixir
+
+planemo_map = %{:earth => 9.8, :moon => 1.6, :mars => 3.71} 
+
+gives 
+
+%{earth: 9.8, mars: 3.71, moon: 1.6}
+
 
 Also,unlike keyword lists,maps allow any type to be used as keys or values.
 
-//do discuss the concise notation when the keys are atoms.ATTACH
-Can do pattern matching with the whole of the record as well as with individual fields.
+```elixir
 
-<code attached>
+number_map=%{2 => "two", 3 => "three"} 
 
-here , t is assigned the structure where planemo and distance are this t&#39;s plameno and height fiels respectively(thus the direct field matching) while the t itself is a structure as &quot;t.name&quot; is used, hence t has been matched as a whole to the structure tower.
+gives
 
-Now,time to add some behaviour to the strcure with the help of &quot;PROTOCOLS&quot;.
+%{2 => "two", 3 => "three"}
 
-//attach exmaple.
+```
 
-Here, valid?/1 itself is unimplemented and varies from structure to structure, obviously.
+*** Want a map but keep track of key names and not use invalid keys? -STRUCTURE**
 
-A very important note is to observe the use of defimpl instead of def itself, which is not at all explained in the book as of now. It boils down to the basic difference between BEHAVIOUR and PROTOCOL.giving way to-polymomrphism in elixir
+```elixir
+
+defmodule Planemo do  
+        defstruct name: :nil, gravity: 0, diameter: 0, distance_from_sun: 0 
+end 
+
+```
+
+With structures, wecCan do pattern matching with the whole of the record as well as with individual fields,as shown-
+
+```elixir
+
+defmodule StructDrop do
+ 
+        def fall_velocity(t = %Tower{planemo: planemo, height: distance}) do 
+                IO.puts("From #{t.name}'s elevation of #{distance} meters on #{planemo},")    
+                IO.puts("the object will reach #{fall_velocity(planemo, distance)} m/s")    
+                IO.puts("before crashing in #{t.location}") 
+        end
+
+        def fall_velocity(:earth, distance) when distance >= 0 do 
+                :math.sqrt(2 * 9.8 * distance) 
+        end
+
+        def fall_velocity(:moon, distance) when distance >= 0 do 
+               :math.sqrt(2 * 1.6 * distance)
+        end
+ 
+        def fall_velocity(:mars, distance) when distance >= 0 do
+               :math.sqrt(2 * 3.71 * distance)  
+        end 
+
+end
+
+```
+ 
+Here , t is assigned the structure where planemo and distance are this t&#39;s plameno and height fields respectively(thus the direct field matching) while the t itself is a structure as &quot;t.name&quot; is used, hence t has been matched as a whole to the structure tower.
+
+Now,time to add some behavior to the structure with the help of &quot;PROTOCOLS&quot;.
+
+```elixir
+
+defprotocol Valid do 
+        def valid?(data) 
+end 
+```
+
+Here, valid?/1 itself is unimplemented and varies from structure to structure, obviously.An example implementation has been shown-
+
+```elixir
+
+defmodule Planemo do  
+        defstruct name: :nil, gravity: 0, diameter: 0, distance_from_sun: 0 
+end
+
+
+defimpl Valid, for: Planemo do 
+        def valid?(p) do   
+                 p.gravity >= 0 && p.diameter >= 0 &&    p.distance_from_sun >= 0 
+        end 
+end 
+
+A very important note is to observe the use of defimpl instead of def itself, which is not at all explained in the book as of now. It boils down to the basic difference between BEHAVIOR and PROTOCOL,giving way to-polymorphism in elixir.
 
 \*\*\*\*\*
 
@@ -382,9 +491,7 @@ quoting from https://www.djm.org.uk/posts/elixir-behaviours-vs-protocols-what-is
 
 Protocols allow the defining of interfaces (a series of functions) which can go on to be implemented by any data type and then used generically; and Behaviours define a common interface to a module, so that modules can be used (Means we can have many defimpl?)
 
- imagine a scenario where you have a series of varying data types that you need to print information about. Each data type stores its data in a unique way and has unique properties, and you also want the function to be able to work with data types that other developers may bring to the table. Here is where we would write a Protocol, perhaps named Info which contains a function called info that takes one argument - the data type instance to print information about. The various data types would then implement the Info protocol by defining their own implementations of the info function which each print information about the type instance that is helpful to the user.
-
-COPIED FROM THE SITE,could originally build more upon this.
+Imagine a scenario where you have a series of varying data types that you need to print information about. Each data type stores its data in a unique way and has unique properties, and you also want the function to be able to work with data types that other developers may bring to the table. Here is where we would write a Protocol, perhaps named Info which contains a function called info that takes one argument - the data type instance to print information about. The various data types would then implement the Info protocol by defining their own implementations of the info function which each print information about the type instance that is helpful to the user.
 
 \*\*\*\*\*\*
 
