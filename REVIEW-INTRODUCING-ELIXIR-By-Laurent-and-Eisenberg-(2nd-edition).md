@@ -219,9 +219,9 @@ defmodule Drop do
 end
 ```
 
-More readbale statements offered by elxiir, like &quot;if,&quot; and &quot;unless.
+More readable statements offered by elixir, like &quot;if,&quot; and &quot;unless.
 
-Basic yet elegant examples of recursion are introduced,by using the classic example of calculating the factorial. Doing this using the counting down technique is shown.(note the use of guards)
+Basic yet elegant examples of recursion are introduced,by using the classic example of calculating the factorial.The counting down techinique is illustrated here-(note the use of guards)
 
 ```elixir
 
@@ -240,7 +240,7 @@ end
 
 ## CHAPTER 5-_COMMUNICATING WITH HUMANS_
 
-Sidenote- The reader should follow the sequence of chapters as 3 then 5 ,then 4 then 6. The current order breaks the flow, because 6 focuses back on recursion.
+Side note- The reader should follow the sequence of chapters as 3 then 5 ,then 4 then 6. The current order breaks the flow, because chapter 6 focuses back on recursion.
 
 Inspect allows wrapping for interpolating values to intuitively coming across as strings,say tuples.
 
