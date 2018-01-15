@@ -146,9 +146,43 @@ end
 
 We can also make use of &quot;dont care variables by using underscore&quot;(?Can be thought of as anonymous variables),which are matched to anything ,hence achieving the &quot;dont care-ness&quot;.
 
-Then comes adding structure with tuples,a collection of everything (sort of an 'arraylist' which can hold any type of data.).Tuples have the ability to &quot;enclose&quot; many types, hence can be used to pass on different arguments as a SINGLE entitiy, rather than a &quot;pile of arguments&quot;.
+```elixir
+        defmodule Drop2 do
 
-Tuples can be used to ahiceve ABSTRACTION in a very nice way wherein the tuple version of the function will be public which calls the private function having the arguments in separate format . This way, the user gets access to only the interface and NOT the implementation.Captured by the beautiful line- &quot;Make one version public,keep another version with different arity private&quot;.
+                def fall_velocity(_, distance) when distance >= 0 do 
+                       :math.sqrt(2 * 9.8 * distance)
+                end
+        end 
+```
+
+Then comes adding structure with tuples,a collection of everything (sort of an 'ArrayList in java' which can hold any type of data.).Tuples have the ability to &quot;enclose&quot; many types, hence can be used to pass on different arguments as a SINGLE entity, rather than a &quot;pile of arguments&quot;.
+
+Using the above,tuples can be used to achieve ABSTRACTION in a very nice way wherein the tuple version of the function will be public which calls the private function having the arguments in separate format . This way, the user gets access to only the interface and NOT the implementation.Captured by the beautiful line- &quot;Make one version public,keep another version with different arity private&quot;. 
+
+The below example shows "encapsulating" arguments with tuples and achieving abstraction.
+
+```elixir
+
+        defmodule Drop do
+
+                   def fall_velocity({planemo, distance}) when distance >= 0 do   
+                           fall_velocity(planemo, distance)  
+                   end
+
+                   defp fall_velocity(:earth, distance) do
+                           :math.sqrt(2 * 9.8 * distance) 
+                   end
+
+                   defp fall_velocity(:moon, distance) do 
+                           :math.sqrt(2 * 1.6 * distance)
+                   end
+
+                   defp fall_velocity(:mars, distance) do
+                           :math.sqrt(2 * 3.71 * distance) 
+                   end
+         end
+
+```
 
 ## CHAPTER 4-_LOGIC AND RECURSION_
 
