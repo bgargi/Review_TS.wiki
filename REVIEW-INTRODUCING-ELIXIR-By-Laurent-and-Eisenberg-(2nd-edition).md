@@ -42,23 +42,32 @@ Functions are introduced, which are reusable bits of logic in the code.
 
 One way in Elixir is to make use of "anonymous functions" where a function is bound to a variable in the shell, with the help of “fn” as shown- (note- the :math is an atom representing the math library, atoms are discussed later.)
 
-`fall_velocity = fun (distance) -> :math.sqrt(2 * 9.8 * distance) end`
+```elixir
+fall_velocity = fun (distance) -> :math.sqrt(2 * 9.8 * distance) end
+```
 
 For using such functions, the format variableName.(arguments) should be used(note the dot used after the variable name, in contrast to the usage of functions defined in modules, which is shown later ).
 
-`fall_velocity.(20)`  gives 19.79898987
+```elixir
+fall_velocity.(20)
+```  gives 19.79898987
 
 It should be noted that the variable name is NOT a function name and hence the anonymity, due to which these are convenient while 'chaining' method calls, as shown below.(not same as passing one function as argument to another function-higher order functions, will be discussed later).
 
-`mps_to_kph = fn(mps) -> 3.6 * mps end `
+```elixir
+mps_to_kph = fn(mps) -> 3.6 * mps end 
+```
 
 and then doing 
 
-`mps_to_kph.(fall_velocity.(2000))`
+```elixir 
+mps_to_kph.(fall_velocity.(2000))
+```
 
 However, we know that as soon as we quit the shell variables and hence functions bound to them vanish which leads us to defining functions in modules wherein the NAMED functions(no more anonymous) can be accessed from anywhere, anytime.
 
-```defmodule Drop do 
+```elixir
+defmodule Drop do 
 
          def fall_velocity(distance) do   
                  :math.sqrt(2 * 9.8 * distance) 
@@ -72,7 +81,8 @@ However, we know that as soon as we quit the shell variables and hence functions
                   3.6 * mps      
          end  
 
-end```
+end
+```
    
 The def and defp keywords help us determine the scope of the function(defp makes a function in a module private, not accessible by other modules).
 
