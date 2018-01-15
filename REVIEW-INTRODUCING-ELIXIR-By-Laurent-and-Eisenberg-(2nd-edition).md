@@ -90,6 +90,7 @@ defmodule Drop do
 
 end
 ```
+Note that we need to mention the variable at the end so that it is returned.
    
 The def and defp keywords help us determine the scope of the function(defp makes a function in a module private, not accessible by other modules).
 
@@ -152,6 +153,7 @@ We can also make use of &quot;dont care variables by using underscore&quot;(?Can
                 def fall_velocity(_, distance) when distance >= 0 do 
                        :math.sqrt(2 * 9.8 * distance)
                 end
+
         end 
 ```
 
@@ -180,21 +182,61 @@ The below example shows "encapsulating" arguments with tuples and achieving abst
                    defp fall_velocity(:mars, distance) do
                            :math.sqrt(2 * 3.71 * distance) 
                    end
+
          end
 
 ```
 
 ## CHAPTER 4-_LOGIC AND RECURSION_
 
-We come across more natural way of carrying out pattern matching and comparisons within the function body by talking about two constructs-cond and case.
+We come across more natural way of carrying out pattern matching and comparisons** within **the function body by talking about two constructs-cond and case.
 
 They perform the same thing, just that cond doesnt do pattern matching, it evaluates an expression and then comapres the value.A &quot;simpler cousin&quot; of cond is if else construct.
 
-Sidenote-Need to mention the variable at the end so that it is returned.
+```elixir
 
-More readbale statements offered by elxiir, like &quot;if,&quot; and &quot;unless,:
+defmodule Drop do
 
-Basic yet elegant examples of recursion are introduced.
+        def fall_velocity(planemo, distance) when distance >= 0 do   
+                 gravity = case planemo do   
+                         :earth -> 9.8   
+                         :moon  -> 1.6   
+                         :mars  -> 3.71  
+                 end
+
+                 velocity = :math.sqrt(2 * gravity * distance)
+
+                 cond do     
+                         velocity == 0 -> :stable 
+                         velocity < 5 -> :slow
+                         velocity >= 5 and velocity < 10 -> :moving
+                         velocity >= 10 and velocity < 20 -> :fast   
+                         velocity >= 20 -> :speedy  
+                 end
+
+        end
+
+end
+```
+
+More readbale statements offered by elxiir, like &quot;if,&quot; and &quot;unless.
+
+Basic yet elegant examples of recursion are introduced,by using the classic example of calculating the factorial. Doing this using the counting down technique is shown.(note the use of guards)
+
+```elixir
+
+defmodule Fact do
+
+        def factorial(n) when n > 1 do
+                n * factorial(n - 1) 
+        end
+
+        def factorial(n) when n <= 1 do
+                1  
+        end 
+
+end 
+```
 
 ## CHAPTER 5-_COMMUNICATING WITH HUMANS_
 
