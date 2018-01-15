@@ -49,19 +49,26 @@ fall_velocity = fun (distance) -> :math.sqrt(2 * 9.8 * distance) end
 For using such functions, the format variableName.(arguments) should be used(note the dot used after the variable name, in contrast to the usage of functions defined in modules, which is shown later ).
 
 ```elixir
+
 fall_velocity.(20)
-```  gives 19.79898987
+
+``` 
+ gives 19.79898987
 
 It should be noted that the variable name is NOT a function name and hence the anonymity, due to which these are convenient while 'chaining' method calls, as shown below.(not same as passing one function as argument to another function-higher order functions, will be discussed later).
 
 ```elixir
+
 mps_to_kph = fn(mps) -> 3.6 * mps end 
+
 ```
 
 and then doing 
 
 ```elixir 
+
 mps_to_kph.(fall_velocity.(2000))
+
 ```
 
 However, we know that as soon as we quit the shell variables and hence functions bound to them vanish which leads us to defining functions in modules wherein the NAMED functions(no more anonymous) can be accessed from anywhere, anytime.
@@ -90,13 +97,42 @@ A nice syntax feature of Elixir is that it allows us to drop the parentheses whe
 
 This chapter also introduces BEAM (Bogdans Erlang Abstract Machine) which is an equivalent virtual machine which interprets BEAM code produced after compilation.It can be thought of as an 'equivalent' for JVM ,in case of Java.
 
-------------------------------
-
 ## CHAPTER 3-_ATOMS,TUPLES AND PATTERN MATCHING_
 
-This chapter talks about atoms,which are just another data type, and how useful they are in pattern matching.Elixir provides pattern matching on atoms as well as function names,wherein each version is called a &quot;different function clause&quot;, &quot;different processing paths for the same function&quot;.(worth quoting).We see that atoms enhance readability specially when combined with logical operators.
+This chapter introduces another data type-atoms which make our code much more readable by the virtue of a pattern matching.They are identified by the following syntax- `:atom_name` .
+
+Elixir provides pattern matching on atoms as well as function names,wherein each version is called a &quot;different function clause&quot;, &quot;different processing paths for the same function&quot;.(worth quoting).
+
+```elixir
+
+defmodule Drop do 
+
+        def fall_velocity(:earth, distance) do   
+                :math.sqrt(2 * 9.8 * distance)  
+        end
+
+        def fall_velocity(:moon, distance) do 
+                :math.sqrt(2 * 1.6 * distance) 
+        end
+  
+        def fall_velocity(:mars, distance) do  
+                :math.sqrt(2 * 3.71 * distance) 
+        end
+
+end
+```
 
 Inspite of conditionals which can be used inside function bodies,guards are introduced which are to be included in the function header itself ,significant for choosing among the function &quot;clauses&quot; about which we have talked above.
+
+```elixir
+
+defmodule Drop do
+  def fall_velocity(:earth, distance) when distance >= 0 do   :math.sqrt(2 * 9.8 * distance)  end
+  def fall_velocity(:moon, distance) when distance >= 0 do   :math.sqrt(2 * 1.6 * distance)  end
+  def fall_velocity(:mars, distance) when distance >= 0 do   :math.sqrt(2 * 3.71 * distance)  end
+end 
+
+```
 
 We can also make use of &quot;dont care variables by using underscore&quot;(?Can be thought of as anonymous variables),which are matched to anything ,hence achieving the &quot;dont care-ness&quot;.
 
