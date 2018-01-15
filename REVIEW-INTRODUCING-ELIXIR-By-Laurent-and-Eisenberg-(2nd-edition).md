@@ -842,7 +842,7 @@ We will go through the above function by function. There are some direct quotes 
 
 * &quot;use genserver&quot; says that we will use the library.
 
-Inside the DropServer module, we have defined another module i.e. a nested module, note the use of def\*M\*odule called &quot;State&quot;.Structure created keeps track of the number of calls made.We can have more than one field regarding the context.
+Inside the DropServer module, we have defined another module i.e. a nested module, note the use of def**\M\**odule called &quot;State&quot;.Structure created keeps track of the number of calls made.We can have more than one field regarding the context.
 
 The start\_linkn function isnt really required, will just start up the process.\_\_MODULE\_\_ returns the name of the current module,used as the name for this process.The next argument will be the list of arguments to be passed to the module.Next argument is a list of &quot;options&quot;. Here, it is registered with all associated noted.
 
