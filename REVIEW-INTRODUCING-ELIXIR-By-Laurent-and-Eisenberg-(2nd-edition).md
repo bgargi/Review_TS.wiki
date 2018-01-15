@@ -8,7 +8,7 @@ Interesting ways of reading out certain operators and expressions have been ment
 
 A number of interactive shell commands are also given alongside for the user to try out the code simultaneously while reading, with common errors that might be faced. Some of the code snippets have been attached.
 
-It is worth nothing that time and again, through subtle sentences, the reader is always made to know that Elixir is a functional language wherein data immutability is a big invariant.They will be mentioned too.
+It is worth noting that time and again, through subtle sentences, the reader is always made to know that Elixir is a functional language wherein data immutability is a big invariant.They will be mentioned too.
 
 The book also recommends using Mix, a build tool that comes with Elixir and helps in creation, compilation and testing of the code written.
 
