@@ -101,7 +101,126 @@ One concern could be the amount of memory used while the recursive call, which c
 This means that if the last statement to be executed in the function is ONLY THE FUNCTION CALL ITSELF,then the runtime "simply jumps back to the start of the function" rather than creating a new stack.
 Note that the last statement must be the function call only, nothing else.(Not even an operation,say multiplication,with the function call).
 
+Now,let us understand the concept of process overhead, and what we mean by "low overhead".
+The follow code creates n processes,and each proccess receives a number,increments it,and sends it.
 
+```elixir
+#---
+# Excerpted from "Programming Elixir ≥ 1.6",
+# published by The Pragmatic Bookshelf.
+# Copyrights apply to this code. It may not be used to create training material,
+# courses, books, articles, and the like. Contact us if you are in doubt.
+# We make no guarantees that this code is fit for any purpose.
+# Visit http://www.pragmaticprogrammer.com/titles/elixir16 for more book information.
+#---
+defmodule Chain do
+  def counter(next_pid) do    
+    receive do
+      n -> 
+        send next_pid, n + 1
+    end
+  end
+
+  def create_processes(n) do
+    last = Enum.reduce 1..n, self(), 
+             fn (_,send_to) -> 
+               spawn(Chain, :counter, [send_to]) 
+             end 
+
+    send last, 0     # start the count by sending a zero to the last process
+
+    receive do       # and wait for the result to come back to us
+      final_answer when is_integer(final_answer) -> 
+        "Result is #{inspect(final_answer)}"
+    end
+  end
+
+  def run(n) do
+    IO.puts inspect :timer.tc(Chain, :create_processes, [n])
+  end
+end
+```
+
+The counter function is the one which receives an integer, and sends it to the next pid(runninng in a separate process).
+
+In create_processes,we pass the number of processes we want to be created.
+Enum.reduce loops from 1 to n. //Pg192
+
+LINKING PROCESSES-
+
+```elixir
+#---
+# Excerpted from "Programming Elixir ≥ 1.6",
+# published by The Pragmatic Bookshelf.
+# Copyrights apply to this code. It may not be used to create training material,
+# courses, books, articles, and the like. Contact us if you are in doubt.
+# We make no guarantees that this code is fit for any purpose.
+# Visit http://www.pragmaticprogrammer.com/titles/elixir16 for more book information.
+#---
+defmodule Link2 do
+  import :timer, only: [ sleep: 1 ]
+
+  def sad_function do
+    sleep 500
+    exit(:boom)
+  end
+  def run do
+    spawn_link(Link2, :sad_function, [])
+    receive do
+      msg -> 
+        IO.puts "MESSAGE RECEIVED: #{inspect msg}"
+    after 1000 ->
+        IO.puts "Nothing happened as far as I am concerned"
+    end
+  end
+end
+
+Link2.run
+```
+we will see-
+```
+$ elixir -r link2.exs
+** (EXIT from #PID<0.35.0>) :boom
+
+```
+On linking 2 processes,each has information about when the other exits and if the child process dies i.e. exits,it kills the other.
+trapping ?
+
+## NODES
+Node.self gives the current node name. What is a node? a running erlang VM.
+We can set name using --s
+rmeote node- PID Format changes
+Node.list will give us the list of nodes our node currently knows about
+on connecting both of them,we can not only run functions on our node but on the other too.
+
+```
+Window #1
+$ iex --sname node_one
+iex(node_one@light-boy)>
+Window #2
+$ iex --sname node_two
+iex(node_two@light-boy)> Node.list
+[]
+iex(node_two@light-boy)> Node.connect :"node_one@light-boy"
+true
+iex(node_two@light-boy)> Node.list
+[:"node_one@light-boy"]
+
+iex(node_one@light-boy)> func = fn -> IO.inspect Node.self end
+#Function<erl_eval.20.82930912>
+We can run this with the spawn function.
+iex(node_one@light-boy)> spawn(func)
+#PID<0.59.0>
+
+iex(node_one@light-boy)> Node.spawn(:"node_one@light-boy", func)
+#PID<0.57.0>
+node_one@light-boy
+iex(node_one@light-boy)> Node.spawn(:"node_two@light-boy", func)
+#PID<7393.48.0>
+node_two@light-boy
+
+
+```
 
 
 
