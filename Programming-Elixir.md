@@ -158,7 +158,9 @@ The initial value of the accumulator is acc. The function is invoked for each el
 
 "
 Mapping this definition to the code here, we observe the following-
+
 1.The enumerable here is the the range 1...n ,which is basically 1,2,3...n.
+
 2.In each iteration,the accumulator ( with the initial value here i.e. self()) is passed to the function defined next ,which is 
 
 ```elixir
@@ -168,17 +170,20 @@ fn (_,send_to) ->
 end
 
 ``` 
+
+
 3.In the above function,a new process is spawned each time in which the counter function runs. Note that the third parameter to spawn is the parameter for counter function,which is the next PID.
+
 This function returns the PID for the newly spawned process ,which becomes the accumulators value for the next iteration.
 Hence, everytime we spawn the process,we are letting it know of its previous processes PID in the send_to parameter.
+
 4.The reduce function returns the accumulators final value which is the PID of the very last process spawned,and hence is stored in the variable last.
 
+**Let us summarize it briefly.In the first iteration, the function spawns counter with send_to=self ie. the new process created knows that it will send self() the new message it creates.**
+**This process PID is returned to reduce as the next accumulator, say s1. s1 is passed to the new process created in the next iteration and hence it will be the destination for the incoming message sent by the process created next.**
+**In this manner,each process created knows about its previous process and hence knows whom the send the message. When the chain starts, the last process starts,keeps sending messages untill it is received by self(). This has been illustrated.**
 
 
-The counter function is the one which receives an integer, and sends it to the next pid(runninng in a separate process).
-
-In create_processes,we pass the number of processes we want to be created.
-Enum.reduce loops from 1 to n. //Pg192
 
 LINKING PROCESSES-
 
