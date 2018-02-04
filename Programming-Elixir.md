@@ -145,7 +145,35 @@ The counter function received the PID of the next process,and on receiving an in
 The major function we see here is the create_processes function.
  
 It is passed n,which is the number of processes which we intend to create. While creation, each process created should know about the process created before it to which it can send the updated number to.
-That is being done in `last = .... 
+That is being done in `last = .... `.
+Before we can understand the 'last' variable assignment, lets look into the Enum.reduce function call.
+
+Quoting directly from Elixir Hexdocs-
+https://hexdocs.pm/elixir/master/Enum.html#reduce/2
+"
+`reduce(enumerable, acc, fun)`
+
+
+The initial value of the accumulator is acc. The function is invoked for each element in the enumerable with the accumulator. The result returned by the function is used as the accumulator for the next iteration. The function returns the last accumulator.
+
+"
+Mapping this definition to the code here, we observe the following-
+1.The enumerable here is the the range 1...n ,which is basically 1,2,3...n.
+2.In each iteration,the accumulator ( with the initial value here i.e. self()) is passed to the function defined next ,which is 
+
+```elixir
+
+fn (_,send_to) -> 
+               spawn(Chain, :counter, [send_to]) 
+end
+
+``` 
+3.In the above function,a new process is spawned each time in which the counter function runs. Note that the third parameter to spawn is the parameter for counter function,which is the next PID.
+This function returns the PID for the newly spawned process ,which becomes the accumulators value for the next iteration.
+Hence, everytime we spawn the process,we are letting it know of its previous processes PID in the send_to parameter.
+4.The reduce function returns the accumulators final value which is the PID of the very last process spawned,and hence is stored in the variable last.
+
+
 
 The counter function is the one which receives an integer, and sends it to the next pid(runninng in a separate process).
 
