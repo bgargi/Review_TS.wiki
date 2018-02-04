@@ -198,6 +198,52 @@ iex(6)> Chain.create_processes(5)
 
 Note that the self() is the last one to receive the message in accordance with the initial value of the accumulator which is self().
 
+Note that guard clauses can be used inside receive do constructs as well.
+
+Coming back to analysing the process overhead,lets look at the run function.It uses a built in Erlang library i.e. tc, which times a functions execution.On passing it the module,function name and arguments, it returns a tuple containing the execution time in microseconds and the function result.
+
+On running it from the command line we get the following results(have removed the IO.puts statement in counter for more clarity)-
+```
+bgargi@bgargi-Inspiron-7570:~/Desktop$ elixir -r chain.exs -e "Chain.run(10)"
+{2111, "Result is 10"}
+bgargi@bgargi-Inspiron-7570:~/Desktop$ elixir -r chain.exs -e "Chain.run(100)"
+{2334, "Result is 100"}
+bgargi@bgargi-Inspiron-7570:~/Desktop$ elixir -r chain.exs -e "Chain.run(1000)"
+{4887, "Result is 1000"}
+bgargi@bgargi-Inspiron-7570:~/Desktop$ elixir -r chain.exs -e "Chain.run(10000)" 
+{29116, "Result is 10000"}
+bgargi@bgargi-Inspiron-7570:~/Desktop$ elixir -r chain.exs -e "Chain.run(400000)"
+
+11:36:55.497 [error] Too many processes
+
+
+** (SystemLimitError) a system limit has been reached
+    :erlang.spawn(Chain, :counter, [#PID<0.75.8>])
+    chain.exs:21: anonymous fn/2 in Chain.create_processes/1
+    (elixir) lib/enum.ex:1856: Enum.reduce_range_inc/4
+    chain.exs:19: Chain.create_processes/1
+    (stdlib) timer.erl:197: :timer.tc/3
+    chain.exs:33: Chain.run/1
+    (stdlib) erl_eval.erl:670: :erl_eval.do_apply/6
+bgargi@bgargi-Inspiron-7570:~/Desktop$ elixir --erl "+P 1000000" -r chain.exs -e "Chain.run(400000)
+> "
+{953754, "Result is 400000"}
+bgargi@bgargi-Inspiron-7570:~/Desktop$ elixir --erl "+P 1000000" -r chain.exs -e "Chain.run(1000000)
+"
+{2370193, "Result is 1000000"}
+```
+
+Note that we can change the default value of the maximum number of processes(after the error was encountered).
+We note that we ran about a million processes **SEQUENTIALLY** in about 2370.193 ms which is about 3 seconds!
+
+This can help illustrate how lightweight elixir processes are.
+
+
+
+
+
+
+
 
 
 
