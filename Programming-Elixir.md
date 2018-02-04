@@ -237,6 +237,9 @@ Note that we can change the default value of the maximum number of processes(aft
 We note that we ran about a million processes **SEQUENTIALLY** in about 2370.193 ms which is about 3 seconds!
 
 This can help illustrate how lightweight elixir processes are.
+It is suggested that the reader should execute the same code on their machines and checkout the time.These results were obtained on a machine with 8GB ram and an Intel i5 quad core processer.
+
+
 
 
 
