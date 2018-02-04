@@ -140,6 +140,12 @@ defmodule Chain do
   end
 end
 ```
+Let us go through the code piece by piece.
+The counter function received the PID of the next process,and on receiving an integer n,it sends the next pid a message containing n+1, which complies with what we want -a number being received by a process and being sent to the next after being incremented.
+The major function we see here is the create_processes function.
+ 
+It is passed n,which is the number of processes which we intend to create. While creation, each process created should know about the process created before it to which it can send the updated number to.
+That is being done in `last = .... 
 
 The counter function is the one which receives an integer, and sends it to the next pid(runninng in a separate process).
 
