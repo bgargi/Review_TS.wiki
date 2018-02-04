@@ -117,6 +117,7 @@ defmodule Chain do
   def counter(next_pid) do    
     receive do
       n -> 
+        IO.puts("#{inspect self()} sending #{n+1} to #{inspect next_pid}")
         send next_pid, n + 1
     end
   end
@@ -182,6 +183,23 @@ Hence, everytime we spawn the process,we are letting it know of its previous pro
 **Let us summarize it briefly.In the first iteration, the function spawns counter with send_to=self ie. the new process created knows that it will send self() the new message it creates.**
 **This process PID is returned to reduce as the next accumulator, say s1. s1 is passed to the new process created in the next iteration and hence it will be the destination for the incoming message sent by the process created next.**
 **In this manner,each process created knows about its previous process and hence knows whom the send the message. When the chain starts, the last process starts,keeps sending messages untill it is received by self(). This has been illustrated.**
+
+```
+iex(5)> self()
+#PID<0.85.0>
+iex(6)> Chain.create_processes(5) 
+#PID<0.108.0> sending 1 to #PID<0.107.0>
+#PID<0.107.0> sending 2 to #PID<0.106.0>
+#PID<0.106.0> sending 3 to #PID<0.105.0>
+#PID<0.105.0> sending 4 to #PID<0.104.0>
+#PID<0.104.0> sending 5 to #PID<0.85.0>
+"Result is 5"
+```
+
+Note that the self() is the last one to receive the message in accordance with the initial value of the accumulator which is self().
+
+
+
 
 
 
